@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+credentials.txt
+账号密码_本地保管.txt
+*.tmp
+_video_tmp/
