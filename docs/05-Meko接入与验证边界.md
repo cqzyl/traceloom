@@ -26,8 +26,8 @@
 4. 全量离线 `selftest` 23/23 PASS；门禁 C 追加复审 96/100 PASS（0 P1），详见 `docs/04-门禁评审记录.md`。
 
 ### 仍未验证（不得写成已验证）
-1. **HackerEarth 报名与提交成功**（官方页条款已于 12-29 21:55 一手复核：截止 **北京 01-18 01:30**；提交物＝≤5min 视频 + 公开仓 + 可选文档；官方报名入口 `hackerearth.com/community/challenges/hackathon/contextcon-remember-everything/?register=true`）。
-2. ≤5min demo 视频与公开仓发布。
-3. Demo Day 是否要求真人 live demo、2 月确切公布日、奖金支付方式。
+1. **HackerEarth 报名与提交成功**（官方页条款已于 12-29 21:55 一手复核：截止 **北京 01-18 01:30**；提交物＝≤5min 视频 + 公开仓 + 可选文档；官方报名入口 `hackerearth.com/community/challenges/hackathon/contextcon-remember-everything/?register=true`；报名需姓名/邮箱/公司/LinkedIn/GitHub）。
+2. ✅ **已完成（22:00）**：93s demo 视频 `output/traceloom_demo.mp4`（基于真实回执，非 Portal 录屏）+ 公开仓 `https://github.com/cqzyl/traceloom`（commit `48795af3d8b0`，匿名回读 public=True，26 文件，凭据零泄漏）。
+3. ≥2 个第三方真实编码工具连接（仅提供官方 `meko agent connect` 模板，见 `docs/07`）；Demo Day 是否要求真人 live demo、2 月确切公布日、奖金支付方式。
 4. 任何奖金到账（**当前已验证营收 ¥0**）。
 5. KB 两段上传 204 已验证，但索引异步、检索可见性未断言；token 节省为 `ceil(chars/4)` 代理口径，非真实 tokenizer 实测。
