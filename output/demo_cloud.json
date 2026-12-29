@@ -1,0 +1,365 @@
+{
+  "audits": {
+    "CHG-01": "# 2-Minute Audit · CHG-01\n\n- **改动**：core/rules.py / symbol `load_conventions`\n- **结论**：risk=BLOCK（impact=0.855）→ gate=REVIEWER + RELEASE SIGN-OFF\n- **证据 artifact**：`1f11651ca8426b53de638a421373866e34adc5a47df1f8907ace9977381642da`\n\n## 命中约定（为何如此行动）\n- [P0] **零赛码红线**（CONV-01）：2027-01-29 23:00 北京前车仓维持零赛码；提前提交任何赛码会导致赛车停跑且后续 commit 删除仍算数。\n- [P0] **零外来库硬约束**（CONV-02）：赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。\n- [P0] **凭据与身份硬禁**（CONV-03）：不接触任何密码/验证码/cookie/凭据，不代实名、不代收款；API key 仅可从环境变量读取且不打印不落盘。\n- [P0] **两道前置评审门禁 + 终审**（CONV-04）：需求文档过门禁 A、细节文档过门禁 B 后才可开发；开发完全完成后门禁 C 终审，P1 全修复并复审通过才过关。\n- [P0] **诚实区分本地与真机验证**（CONV-06）：不得把本地/代码测试通过写成真机验证通过，不得伪造实测数据或画面；未验证项须显式标注。\n- [P0] **不碰 drops/CTF 人手禁区**（CONV-12）：实时赛页 drops 与 CTF 规则禁止脚本/代理读取或操作，仅限人手；策略不依赖它们。\n\n## Agent 行动链（按 conversation trace 回放）\n1. **planner** — Planner retrieved 7 shared context hits; match_quality=high.\n2. **implementer** — Implementer reused 3 shared memories and wrote one learned convention.\n3. **reviewer** — Reviewer hit 8 conventions including 6 P0 redlines; risk=BLOCK, gate=REVIEWER + RELEASE SIGN-OFF.\n4. **release** — Release replayed 4 turns and artifact 1f11651ca842.\n\n## 确定性与成本\n- 质量评分：100/100（checks={\"evidence_attached\": tr...\n",
+    "CHG-02": "# 2-Minute Audit · CHG-02\n\n- **改动**：ui/console / symbol `rollout`\n- **结论**：risk=GO（impact=0.0）→ gate=AUTO\n- **证据 artifact**：`15b1e5e3a63b82c2065433c1a73932257ee7175aecfc5f4666193a3ba371500a`\n\n## 命中约定（为何如此行动）\n\n## Agent 行动链（按 conversation trace 回放）\n1. **planner** — Planner retrieved 3 shared context hits; match_quality=mid.\n2. **implementer** — Implementer reused 3 shared memories and wrote one learned convention.\n3. **reviewer** — Reviewer hit 0 conventions including 0 P0 redlines; risk=GO, gate=AUTO.\n4. **release** — Release replayed 2 turns and artifact 15b1e5e3a63b.\n\n## 确定性与成本\n- 质量评分：100/100（checks={\"evidence_attached\": true, \"redline_checked\": true, \"risk_correct\": true}）\n- Token 对照（代理口径 ceil(chars/4)）：baseline=245 → shared=157，节省 35.92%\n- 验证边界：真实 Meko Cloud MCP 回执已验证；HackerEarth 提交、Demo Day 形式与奖金到账未验证（已验证营收 ¥0）。\n"
+  },
+  "backend": "meko-cloud",
+  "project_id": "traceloom-synthetic-sample",
+  "snapshot": {
+    "backend": "meko-cloud"
+  },
+  "tasks": [
+    {
+      "artifact_hash": "1f11651ca8426b53de638a421373866e34adc5a47df1f8907ace9977381642da",
+      "blast": {
+        "affected": [
+          {
+            "impact": 0.855,
+            "node": "agents/planner.py",
+            "tier": "agent",
+            "via": "core/rules.py"
+          },
+          {
+            "impact": 0.855,
+            "node": "agents/reviewer.py",
+            "tier": "agent",
+            "via": "core/rules.py"
+          }
+        ],
+        "changed_symbol": "load_conventions",
+        "gate": "REVIEWER + RELEASE SIGN-OFF",
+        "risk": "BLOCK",
+        "roots": [
+          "core/rules.py"
+        ],
+        "score": 0.855,
+        "sha256": "bcbafe7fdd40b71878974b8c4abdd875aad9b9a529e8b56ca019c6d45a76f07c"
+      },
+      "change_id": "CHG-01",
+      "context_search": {
+        "agent_hint": "Strong match: use these results to answer.",
+        "best_score": 0.8090147976298742,
+        "buckets": {
+          "conversation": [
+            {
+              "id": "",
+              "match_quality": "low",
+              "metadata": {},
+              "score": 0.0,
+              "text": "[c4a46ea5-b0a7-4da5-a7bc-e44e7c76e29e][] User identified CHG-01 as work on `load_conventions` in `core/rules.py`, covering red-line conventions for safety, gates, review, release, credentials, and external libraries.\n[20c5c080-ef8e-46db-8c69-4e9fd0c67d80][] [CONV-02][P0][零外来库硬约束] 赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。 (source: tools/check_foreign_libs.py --strict)\n[fc9fd4c4-f67c-4656-b7f1-c106ef83c1e0][] [CONV-02][P0][零外来库硬约束] 赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。 (source: tools/check_foreign_libs.py --strict)\n\n{\"gate\": \"AUTO\", \"quality\": {\"checks\": {\"evidence_attached\": true, \"redline_checked\": true, \"risk_correct\": true}, \"score\": 100}, \"risk\": \"GO\", \"score\": 0.0}"
+            },
+            {
+              "id": "",
+              "match_quality": "low",
+              "metadata": {},
+              "score": 0.0,
+              "text": "CHG-02 ui/console rollout 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions\n\nplan_ready"
+            },
+            {
+              "id": "",
+              "match_quality": "low",
+              "metadata": {},
+              "score": 0.0,
+              "text": "CHG-02 ui/console rollout 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions\n\nchange_proposal_ready"
+            }
+          ],
+          "knowledge_base": [
+            {
+              "id": "77506f09-6d1a-5e10-ace5-834e2e39eda3",
+              "match_quality": "low",
+              "metadata": {},
+              "score": 0.0,
+              "text": ""
+            }
+          ],
+          "memory": [
+            {
+              "id": "c4a46ea5-b0a7-4da5-a7bc-e44e7c76e29e",
+              "match_quality": "high",
+              "metadata": {
+                "meko_datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5"
+              },
+              "score": 0.8090147976298742,
+              "text": "User identified CHG-01 as work on `load_conventions` in `core/rules.py`, covering red-line conventions for safety, gates, review, release, credentials, and external libraries."
+            },
+            {
+              "id": "f82d8746-73a4-4229-83a4-8d1ca0c326f7",
+              "match_quality": "high",
+              "metadata": {
+                "meko_datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5"
+              },
+              "score": 0.7043958539352649,
+              "text": "User identified CHG-02 as work on `ui/console` rollout red-line conventions covering safety, gates, review, release, credentials, external libraries, and release safety."
+            },
+            {
+              "id": "4df2f0e4-f2e5-49bf-b76f-e18707420e80",
+              "match_quality": "mid",
+              "metadata": {
+                "meko_datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5"
+              },
+              "score": 0.5961884955908272,
+              "text": "[CONV-02][P0][零外来库硬约束] 赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。 (source: tools/check_foreign_libs.py --strict)"
+            }
+          ]
+        },
+        "match_quality": "high"
+      },
+      "conversation_id": "8e6b8980da55da25cdc54e2ecf07d139",
+      "hits": [
+        {
+          "applies_to": [
+            "srv/deploy",
+            "srv/ci-gate",
+            "agents/release.py"
+          ],
+          "id": "CONV-01",
+          "priority": "P0",
+          "source": "SpeedDemonII_官方规则核验与执行方案.md",
+          "tags": [
+            "global",
+            "block",
+            "race"
+          ],
+          "text": "2027-01-29 23:00 北京前车仓维持零赛码；提前提交任何赛码会导致赛车停跑且后续 commit 删除仍算数。",
+          "title": "零赛码红线"
+        },
+        {
+          "applies_to": [
+            "srv/ci-gate",
+            "agents/implementer.py",
+            "agents/reviewer.py"
+          ],
+          "id": "CONV-02",
+          "priority": "P0",
+          "source": "tools/check_foreign_libs.py --strict",
+          "tags": [
+            "global",
+            "block",
+            "compliance"
+          ],
+          "text": "赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。",
+          "title": "零外来库硬约束"
+        },
+        {
+          "applies_to": [
+            "agents/planner.py",
+            "agents/release.py",
+            "srv/deploy"
+          ],
+          "id": "CONV-03",
+          "priority": "P0",
+          "source": "工作区 MEMORY.md 硬边界",
+          "tags": [
+            "global",
+            "block",
+            "security"
+          ],
+          "text": "不接触任何密码/验证码/cookie/凭据，不代实名、不代收款；API key 仅可从环境变量读取且不打印不落盘。",
+          "title": "凭据与身份硬禁"
+        },
+        {
+          "applies_to": [
+            "agents/planner.py",
+            "agents/reviewer.py",
+            "srv/ci-gate"
+          ],
+          "id": "CONV-04",
+          "priority": "P0",
+          "source": "项目开发流程规范.md",
+          "tags": [
+            "global",
+            "block",
+            "sdlc"
+          ],
+          "text": "需求文档过门禁 A、细节文档过门禁 B 后才可开发；开发完全完成后门禁 C 终审，P1 全修复并复审通过才过关。",
+          "title": "两道前置评审门禁 + 终审"
+        },
+        {
+          "applies_to": [
+            "agents/reviewer.py",
+            "agents/release.py",
+            "ui/console"
+          ],
+          "id": "CONV-06",
+          "priority": "P0",
+          "source": "用户标准流程铁律（2026-12-24/28）",
+          "tags": [
+            "global",
+            "block",
+            "honesty"
+          ],
+          "text": "不得把本地/代码测试通过写成真机验证通过，不得伪造实测数据或画面；未验证项须显式标注。",
+          "title": "诚实区分本地与真机验证"
+        },
+        {
+          "applies_to": [
+            "agents/planner.py",
+            "agents/implementer.py"
+          ],
+          "id": "CONV-12",
+          "priority": "P0",
+          "source": "SpeedDemonII_官方规则核验与执行方案.md",
+          "tags": [
+            "global",
+            "block",
+            "race"
+          ],
+          "text": "实时赛页 drops 与 CTF 规则禁止脚本/代理读取或操作，仅限人手；策略不依赖它们。",
+          "title": "不碰 drops/CTF 人手禁区"
+        },
+        {
+          "applies_to": [
+            "ui/console",
+            "agents/planner.py"
+          ],
+          "id": "CONV-10",
+          "priority": "P1",
+          "source": "工作区长期记忆 · 获客渠道结论",
+          "tags": [
+            "global",
+            "growth"
+          ],
+          "text": "抖音 GK 内容卡渠道判死，禁止机械发卡凑进度；只以可回执的审核/到账结果作为进度判据。",
+          "title": "发布≠获客≠变现"
+        },
+        {
+          "applies_to": [
+            "agents/planner.py",
+            "agents/implementer.py"
+          ],
+          "id": "CONV-09",
+          "priority": "P2",
+          "source": "变现方向评估_提交审核赏金类.md §七",
+          "tags": [
+            "global",
+            "budget"
+          ],
+          "text": "单场作品开发不超过 4 小时机时与既定积分预算，避免低胜率赛事耗尽资源。",
+          "title": "单场 ≤4h 机时 + 积分预算"
+        }
+      ],
+      "learned_memory_id": "cac4312b-58a4-4140-943e-160c0780b945",
+      "learned_visible_to_reviewer": true,
+      "quality": {
+        "checks": {
+          "evidence_attached": true,
+          "redline_checked": true,
+          "risk_correct": true
+        },
+        "score": 100
+      },
+      "release": {
+        "artifact_bytes": 185,
+        "artifact_hash": "1f11651ca8426b53de638a421373866e34adc5a47df1f8907ace9977381642da",
+        "change_id": "CHG-01",
+        "gate": "REVIEWER + RELEASE SIGN-OFF",
+        "quality": {
+          "checks": {
+            "evidence_attached": true,
+            "redline_checked": true,
+            "risk_correct": true
+          },
+          "score": 100
+        },
+        "risk": "BLOCK",
+        "token_comparison": {
+          "baseline_tokens": 248,
+          "saved_tokens": 81,
+          "saving_pct": 32.66,
+          "shared_tokens": 167
+        },
+        "turns": 4
+      },
+      "retrieved_memory_hits": 3
+    },
+    {
+      "artifact_hash": "15b1e5e3a63b82c2065433c1a73932257ee7175aecfc5f4666193a3ba371500a",
+      "blast": {
+        "affected": [],
+        "changed_symbol": "rollout",
+        "gate": "AUTO",
+        "risk": "GO",
+        "roots": [
+          "ui/console"
+        ],
+        "score": 0.0,
+        "sha256": "8f95ffa2c44feb5dc2698ef7b9f2076e32ace21876f8bd463e824d528e853e85"
+      },
+      "change_id": "CHG-02",
+      "context_search": {
+        "agent_hint": "Partial match: use these results, and tell the user what is missing.",
+        "best_score": 0.7062002250297742,
+        "buckets": {
+          "conversation": [],
+          "knowledge_base": [],
+          "memory": [
+            {
+              "id": "f82d8746-73a4-4229-83a4-8d1ca0c326f7",
+              "match_quality": "high",
+              "metadata": {
+                "meko_datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5"
+              },
+              "score": 0.7062002250297742,
+              "text": "User identified CHG-02 as work on `ui/console` rollout red-line conventions covering safety, gates, review, release, credentials, external libraries, and release safety."
+            },
+            {
+              "id": "c4a46ea5-b0a7-4da5-a7bc-e44e7c76e29e",
+              "match_quality": "high",
+              "metadata": {
+                "meko_datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5"
+              },
+              "score": 0.6168830492391982,
+              "text": "User identified CHG-01 as work on `load_conventions` in `core/rules.py`, covering red-line conventions for safety, gates, review, release, credentials, and external libraries."
+            },
+            {
+              "id": "76457311-c1f8-44d2-8298-1cd2a67f4ef6",
+              "match_quality": "mid",
+              "metadata": {
+                "meko_datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5"
+              },
+              "score": 0.5760333248001425,
+              "text": "[LEARNED][P1][共享记忆验证] CHG-02 改动 ui/console 命中 0 条项目约定，需保留 decision trace 与证据 ID。"
+            }
+          ]
+        },
+        "match_quality": "mid"
+      },
+      "conversation_id": "9c904712233fc50358f97e3264466953",
+      "hits": [],
+      "learned_memory_id": "e4fe5fe4-7155-4481-9368-986041f1b9fc",
+      "learned_visible_to_reviewer": true,
+      "quality": {
+        "checks": {
+          "evidence_attached": true,
+          "redline_checked": true,
+          "risk_correct": true
+        },
+        "score": 100
+      },
+      "release": {
+        "artifact_bytes": 157,
+        "artifact_hash": "15b1e5e3a63b82c2065433c1a73932257ee7175aecfc5f4666193a3ba371500a",
+        "change_id": "CHG-02",
+        "gate": "AUTO",
+        "quality": {
+          "checks": {
+            "evidence_attached": true,
+            "redline_checked": true,
+            "risk_correct": true
+          },
+          "score": 100
+        },
+        "risk": "GO",
+        "token_comparison": {
+          "baseline_tokens": 245,
+          "saved_tokens": 88,
+          "saving_pct": 35.92,
+          "shared_tokens": 157
+        },
+        "turns": 4
+      },
+      "retrieved_memory_hits": 3
+    }
+  ],
+  "verification_boundary": "real Meko Cloud MCP receipts"
+}

@@ -1,0 +1,432 @@
+{
+  "audits": {
+    "CHG-01": "# 2-Minute Audit · CHG-01\n\n- **改动**：core/rules.py / symbol `load_conventions`\n- **结论**：risk=BLOCK（impact=0.855）→ gate=REVIEWER + RELEASE SIGN-OFF\n- **证据 artifact**：`1f11651ca8426b53de638a421373866e34adc5a47df1f8907ace9977381642da`\n\n## 命中约定（为何如此行动）\n- [P0] **零赛码红线**（CONV-01）：2027-01-29 23:00 北京前车仓维持零赛码；提前提交任何赛码会导致赛车停跑且后续 commit 删除仍算数。\n- [P0] **零外来库硬约束**（CONV-02）：赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。\n- [P0] **凭据与身份硬禁**（CONV-03）：不接触任何密码/验证码/cookie/凭据，不代实名、不代收款；API key 仅可从环境变量读取且不打印不落盘。\n- [P0] **两道前置评审门禁 + 终审**（CONV-04）：需求文档过门禁 A、细节文档过门禁 B 后才可开发；开发完全完成后门禁 C 终审，P1 全修复并复审通过才过关。\n- [P0] **诚实区分本地与真机验证**（CONV-06）：不得把本地/代码测试通过写成真机验证通过，不得伪造实测数据或画面；未验证项须显式标注。\n- [P0] **不碰 drops/CTF 人手禁区**（CONV-12）：实时赛页 drops 与 CTF 规则禁止脚本/代理读取或操作，仅限人手；策略不依赖它们。\n\n## Agent 行动链（按 conversation trace 回放）\n1. **planner** — Planner retrieved 4 shared context hits; match_quality=mid.\n2. **implementer** — Implementer reused 3 shared memories and wrote one learned convention.\n3. **reviewer** — Reviewer hit 8 conventions including 6 P0 redlines; risk=BLOCK, gate=REVIEWER + RELEASE SIGN-OFF.\n4. **release** — Release replayed 3 turns and artifact 1f11651ca842.\n\n## 确定性与成本\n- 质量评分：100/100（checks={\"evidence_attached\": tru...\n",
+    "CHG-02": "# 2-Minute Audit · CHG-02\n\n- **改动**：ui/console / symbol `rollout`\n- **结论**：risk=GO（impact=0.0）→ gate=AUTO\n- **证据 artifact**：`15b1e5e3a63b82c2065433c1a73932257ee7175aecfc5f4666193a3ba371500a`\n\n## 命中约定（为何如此行动）\n\n## Agent 行动链（按 conversation trace 回放）\n1. **planner** — Planner retrieved 7 shared context hits; match_quality=high.\n2. **implementer** — Implementer reused 3 shared memories and wrote one learned convention.\n3. **reviewer** — Reviewer hit 0 conventions including 0 P0 redlines; risk=GO, gate=AUTO.\n4. **release** — Release replayed 3 turns and artifact 15b1e5e3a63b.\n\n## 确定性与成本\n- 质量评分：100/100（checks={\"evidence_attached\": true, \"redline_checked\": true, \"risk_correct\": true}）\n- Token 对照（代理口径 ceil(chars/4)）：baseline=245 → shared=105，节省 57.14%\n- 验证边界：本地后端已验证；Meko Cloud 真实调用、HackerEarth 提交、Demo Day 形式与奖金到账未验证（已验证营收 ¥0）。\n"
+  },
+  "backend": "local",
+  "project_id": "traceloom-synthetic-sample",
+  "snapshot": {
+    "artifacts": 2,
+    "conversations": 2,
+    "knowledge_base": 1,
+    "memories": 14,
+    "quota": {
+      "context_searches": 4,
+      "conversation_turns": 8,
+      "knowledge_base_searches": 0,
+      "memory_adds": 14,
+      "memory_searches": 2
+    },
+    "token_usage": 8
+  },
+  "tasks": [
+    {
+      "artifact_hash": "1f11651ca8426b53de638a421373866e34adc5a47df1f8907ace9977381642da",
+      "blast": {
+        "affected": [
+          {
+            "impact": 0.855,
+            "node": "agents/planner.py",
+            "tier": "agent",
+            "via": "core/rules.py"
+          },
+          {
+            "impact": 0.855,
+            "node": "agents/reviewer.py",
+            "tier": "agent",
+            "via": "core/rules.py"
+          }
+        ],
+        "changed_symbol": "load_conventions",
+        "gate": "REVIEWER + RELEASE SIGN-OFF",
+        "risk": "BLOCK",
+        "roots": [
+          "core/rules.py"
+        ],
+        "score": 0.855,
+        "sha256": "bcbafe7fdd40b71878974b8c4abdd875aad9b9a529e8b56ca019c6d45a76f07c"
+      },
+      "change_id": "CHG-01",
+      "context_search": {
+        "agent_hint": "Relevant context retrieved; cite evidence_ids in the decision trace.",
+        "best_score": 0.462735,
+        "buckets": {
+          "conversation": [],
+          "knowledge_base": [
+            {
+              "id": "kb_conventions_v1",
+              "match_quality": "mid",
+              "metadata": {
+                "count": 12,
+                "datapack_id": "traceloom-datapack",
+                "title": "Project conventions digest"
+              },
+              "score": 0.462735,
+              "text": "[{\"applies_to\": [\"srv/deploy\", \"srv/ci-gate\", \"agents/release.py\"], \"id\": \"CONV-01\", \"priority\": \"P0\", \"source\": \"SpeedDemonII_官方规则核验与执行方案.md\", \"tags\": [\"global\", \"block\", \"race\"], \"text\": \"2027-01-29 23:00 北京前车仓维持零赛码；提前提交任何赛码会导致赛车停跑且后续 commit 删除仍算数。\", \"title\": \"零赛码红线\"}, {\"applies_to\": [\"srv/ci-gate\", \"agents/implementer.py\", \"agents/reviewer.py\"], \"id\": \"CONV-02\", \"priority\": \"P0\", \"source\": \"tools/check_foreign_libs.py --strict\", \"tags\": [\"global\", \"block\", \"compliance\"], \"text\": \"赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。\", \"title\": \"零外来库硬约束\"}, {\"applies_to\": [\"agents/planner.py\", \"agents/release.py\", \"srv/deploy\"], \"id\": \"CONV-03\", \"priority\": \"P0\", \"source\": \"工作区 MEMORY.md 硬边界\", \"tags\": [\"global\", \"block\", \"security\"], \"text\": \"不接触任何密码/验证码/cookie/凭据，不代实名、不代收款；API key 仅可从环境变量读取且不打印不落盘。\", \"title\": \"凭据与身份硬禁\"}, {\"applies_to\": [\"agents/planner.py\", \"agents/reviewer.py\", \"srv/ci-gate\"], \"id\": \"CONV-04\", \"priority\": \"P0\", \"source\": \"项目开发流程规范.md\", \"tags\": [\"global\", \"block\", \"sdlc\"], \"text\": \"需求文档过门禁 A、细节文档过门禁 B 后才可开发；开发完全完成后门禁 C 终审，P1 全修复并复审通过才过关。\", \"title\": \"两道前置评审门禁 + 终审\"}, {\"applies_to\": [\"core/graph.py\", \"srv/ci-gate\", \"agents/implementer.py\"], \"id\": \"CONV-05\", \"priority\": \"P1\", \"source\": \"speed-demon-practice CI --expected\", \"tags\": [\"global\", \"ci\", \"test\"], \"text\": \"每次改动必须通过 tiny/sample 逐字节 sha256 基线守卫，输出哈希变化需有明确理由与复审。\", \"title\": \"逐字节基线不退化\"}, {\"applies_to\": [\"agents/reviewer.py\", \"agents/release.py\", \"ui/console\"], \"id\": \"CONV-06\", \"priority\": \"P0\", \"source\": \"用户标准流程铁律（2026-12-24/28）\", \"tags\": [\"global\", \"block\", \"honesty\"], \"text\": \"不得把本地/代码测试通过写成真机验证通过，不得伪造实测数据或画面；未验证项须显式标注。\", \"title\": \"诚实区分本地与真机验证\"}, {\"applies_to\": [\"agents/release.py\", \"srv/ci-gate\"], \"id\": \"CONV-07\", \"priority\": \"P1\", \"source\": \"正赛48h执行手册.md §三\", \"tags\": [\"global\", \"trace\"], \"text\": \"自主 push 须记录改动摘要、守卫结论与 commit sha；三类高风险变更单独报备宿主。\", \"title\": \"授权留痕三要素\"}, {\"applies_to\": [\"agents/release.py\", \"srv/deploy\"], \"id\": \"CONV-08\", \"priority\": \"P1\", \"source\": \"race_push_ledger.py\", \"tags\": [\"global\", \"race\"], \"text\": \"约每 2h 一次有效 push 补 25% 油、100% 上限、空箱 50 mph；失败 push 按 −1% 线性/复利取保守叠加；不臆造油耗率。\", \"title\": \"保油节奏与失败罚则\"}, {\"applies_to\": [\"agents/planner.py\", \"agents/implementer.py\"], \"id\": \"CONV-09\", \"priority\": \"P2\", \"source\": \"变现方向评估_提交审核赏金类.md §七\", \"tags\": [\"global\", \"budget\"], \"text\": \"单场作品开发不超过 4 小时机时与既定积分预算，避免低胜率赛事耗尽资源。\", \"title\": \"单场 ≤4h 机时 + 积分预算\"}, {\"applies_to\": [\"ui/console\", \"agents/planner.py\"], \"id\": \"CONV-10\", \"priority\": \"P1\", \"source\": \"工作区长期记忆 · 获客渠道结论\", \"tags\": [\"global\", \"growth\"], \"text\": \"抖音 GK 内容卡渠道判死，禁止机械发卡凑进度；只以可回执的审核/到账结果作为进度判据。\", \"title\": \"发布≠获客≠变现\"}, {\"applies_to\": [\"srv/billing\", \"agents/release.py\"], \"id\": \"CONV-11\", \"priority\": \"P1\", \"source\": \"大陆个人收款通道_一手核实与操作指引.md\", \"tags\": [\"global\", \"finance\"], \"text\": \"收款开户/实名/KYC 一律推迟至中奖后收到官方通知再由宿主本人启动；主推银行电汇。\", \"title\": \"中奖前不主动开户\"}, {\"applies_to\": [\"agents/planner.py\", \"agents/implementer.py\"], \"id\": \"CONV-12\", \"priority\": \"P0\", \"source\": \"SpeedDemonII_官方规则核验与执行方案.md\", \"tags\": [\"global\", \"block\", \"race\"], \"text\": \"实时赛页 drops 与 CTF 规则禁止脚本/代理读取或操作，仅限人手；策略不依赖它们。\", \"title\": \"不碰 drops/CTF 人手禁区\"}]"
+            }
+          ],
+          "memory": [
+            {
+              "id": "mem_f5f48c6ddd919de4",
+              "match_quality": "low",
+              "metadata": {
+                "conv_id": "CONV-02",
+                "priority": "P0",
+                "source": "tools/check_foreign_libs.py --strict",
+                "tags": [
+                  "global",
+                  "block",
+                  "compliance"
+                ]
+              },
+              "score": 0.173231,
+              "text": "[CONV-02][P0][零外来库硬约束] 赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。 (source: tools/check_foreign_libs.py --strict)"
+            },
+            {
+              "id": "mem_f1f0a773aaceccde",
+              "match_quality": "low",
+              "metadata": {
+                "conv_id": "CONV-01",
+                "priority": "P0",
+                "source": "SpeedDemonII_官方规则核验与执行方案.md",
+                "tags": [
+                  "global",
+                  "block",
+                  "race"
+                ]
+              },
+              "score": 0.109949,
+              "text": "[CONV-01][P0][零赛码红线] 2027-01-29 23:00 北京前车仓维持零赛码；提前提交任何赛码会导致赛车停跑且后续 commit 删除仍算数。 (source: SpeedDemonII_官方规则核验与执行方案.md)"
+            },
+            {
+              "id": "mem_9d64592e7f6407f6",
+              "match_quality": "low",
+              "metadata": {
+                "conv_id": "CONV-03",
+                "priority": "P0",
+                "source": "工作区 MEMORY.md 硬边界",
+                "tags": [
+                  "global",
+                  "block",
+                  "security"
+                ]
+              },
+              "score": 0.057744,
+              "text": "[CONV-03][P0][凭据与身份硬禁] 不接触任何密码/验证码/cookie/凭据，不代实名、不代收款；API key 仅可从环境变量读取且不打印不落盘。 (source: 工作区 MEMORY.md 硬边界)"
+            }
+          ]
+        },
+        "match_quality": "mid"
+      },
+      "conversation_id": "conv_5ce575c44fe116bb",
+      "hits": [
+        {
+          "applies_to": [
+            "srv/deploy",
+            "srv/ci-gate",
+            "agents/release.py"
+          ],
+          "id": "CONV-01",
+          "priority": "P0",
+          "source": "SpeedDemonII_官方规则核验与执行方案.md",
+          "tags": [
+            "global",
+            "block",
+            "race"
+          ],
+          "text": "2027-01-29 23:00 北京前车仓维持零赛码；提前提交任何赛码会导致赛车停跑且后续 commit 删除仍算数。",
+          "title": "零赛码红线"
+        },
+        {
+          "applies_to": [
+            "srv/ci-gate",
+            "agents/implementer.py",
+            "agents/reviewer.py"
+          ],
+          "id": "CONV-02",
+          "priority": "P0",
+          "source": "tools/check_foreign_libs.py --strict",
+          "tags": [
+            "global",
+            "block",
+            "compliance"
+          ],
+          "text": "赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。",
+          "title": "零外来库硬约束"
+        },
+        {
+          "applies_to": [
+            "agents/planner.py",
+            "agents/release.py",
+            "srv/deploy"
+          ],
+          "id": "CONV-03",
+          "priority": "P0",
+          "source": "工作区 MEMORY.md 硬边界",
+          "tags": [
+            "global",
+            "block",
+            "security"
+          ],
+          "text": "不接触任何密码/验证码/cookie/凭据，不代实名、不代收款；API key 仅可从环境变量读取且不打印不落盘。",
+          "title": "凭据与身份硬禁"
+        },
+        {
+          "applies_to": [
+            "agents/planner.py",
+            "agents/reviewer.py",
+            "srv/ci-gate"
+          ],
+          "id": "CONV-04",
+          "priority": "P0",
+          "source": "项目开发流程规范.md",
+          "tags": [
+            "global",
+            "block",
+            "sdlc"
+          ],
+          "text": "需求文档过门禁 A、细节文档过门禁 B 后才可开发；开发完全完成后门禁 C 终审，P1 全修复并复审通过才过关。",
+          "title": "两道前置评审门禁 + 终审"
+        },
+        {
+          "applies_to": [
+            "agents/reviewer.py",
+            "agents/release.py",
+            "ui/console"
+          ],
+          "id": "CONV-06",
+          "priority": "P0",
+          "source": "用户标准流程铁律（2026-12-24/28）",
+          "tags": [
+            "global",
+            "block",
+            "honesty"
+          ],
+          "text": "不得把本地/代码测试通过写成真机验证通过，不得伪造实测数据或画面；未验证项须显式标注。",
+          "title": "诚实区分本地与真机验证"
+        },
+        {
+          "applies_to": [
+            "agents/planner.py",
+            "agents/implementer.py"
+          ],
+          "id": "CONV-12",
+          "priority": "P0",
+          "source": "SpeedDemonII_官方规则核验与执行方案.md",
+          "tags": [
+            "global",
+            "block",
+            "race"
+          ],
+          "text": "实时赛页 drops 与 CTF 规则禁止脚本/代理读取或操作，仅限人手；策略不依赖它们。",
+          "title": "不碰 drops/CTF 人手禁区"
+        },
+        {
+          "applies_to": [
+            "ui/console",
+            "agents/planner.py"
+          ],
+          "id": "CONV-10",
+          "priority": "P1",
+          "source": "工作区长期记忆 · 获客渠道结论",
+          "tags": [
+            "global",
+            "growth"
+          ],
+          "text": "抖音 GK 内容卡渠道判死，禁止机械发卡凑进度；只以可回执的审核/到账结果作为进度判据。",
+          "title": "发布≠获客≠变现"
+        },
+        {
+          "applies_to": [
+            "agents/planner.py",
+            "agents/implementer.py"
+          ],
+          "id": "CONV-09",
+          "priority": "P2",
+          "source": "变现方向评估_提交审核赏金类.md §七",
+          "tags": [
+            "global",
+            "budget"
+          ],
+          "text": "单场作品开发不超过 4 小时机时与既定积分预算，避免低胜率赛事耗尽资源。",
+          "title": "单场 ≤4h 机时 + 积分预算"
+        }
+      ],
+      "learned_memory_id": "mem_a8796075bdd697a1",
+      "learned_visible_to_reviewer": true,
+      "quality": {
+        "checks": {
+          "evidence_attached": true,
+          "redline_checked": true,
+          "risk_correct": true
+        },
+        "score": 100
+      },
+      "release": {
+        "artifact_bytes": 185,
+        "artifact_hash": "1f11651ca8426b53de638a421373866e34adc5a47df1f8907ace9977381642da",
+        "change_id": "CHG-01",
+        "gate": "REVIEWER + RELEASE SIGN-OFF",
+        "quality": {
+          "checks": {
+            "evidence_attached": true,
+            "redline_checked": true,
+            "risk_correct": true
+          },
+          "score": 100
+        },
+        "risk": "BLOCK",
+        "token_comparison": {
+          "baseline_tokens": 248,
+          "saved_tokens": 131,
+          "saving_pct": 52.82,
+          "shared_tokens": 117
+        },
+        "turns": 3
+      },
+      "retrieved_memory_hits": 3
+    },
+    {
+      "artifact_hash": "15b1e5e3a63b82c2065433c1a73932257ee7175aecfc5f4666193a3ba371500a",
+      "blast": {
+        "affected": [],
+        "changed_symbol": "rollout",
+        "gate": "AUTO",
+        "risk": "GO",
+        "roots": [
+          "ui/console"
+        ],
+        "score": 0.0,
+        "sha256": "8f95ffa2c44feb5dc2698ef7b9f2076e32ace21876f8bd463e824d528e853e85"
+      },
+      "change_id": "CHG-02",
+      "context_search": {
+        "agent_hint": "Relevant context retrieved; cite evidence_ids in the decision trace.",
+        "best_score": 0.745294,
+        "buckets": {
+          "conversation": [
+            {
+              "id": "msg_7c7cc19c53115d93",
+              "match_quality": "high",
+              "metadata": {},
+              "score": 0.745294,
+              "text": "CHG-01 core/rules.py load_conventions 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions change_proposal_ready"
+            },
+            {
+              "id": "msg_c19a1365be69f02f",
+              "match_quality": "high",
+              "metadata": {},
+              "score": 0.745294,
+              "text": "CHG-01 core/rules.py load_conventions 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions plan_ready"
+            },
+            {
+              "id": "msg_3cf30cb1f5f03eeb",
+              "match_quality": "mid",
+              "metadata": {},
+              "score": 0.302059,
+              "text": "[CONV-02][P0] [CONV-02][P0][零外来库硬约束] 赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。 (source: tools/check_foreign_libs.py --strict)\n[CONV-01][P0] [CONV-01][P0][零赛码红线] 2027-01-29 23:00 北京前车仓维持零赛码；提前提交任何赛码会导致赛车停跑且后续 commit 删除仍算数。 (source: SpeedDemonII_官方规则核验与执行方案.md)\n[CONV-03][P0] [CONV-03][P0][凭据与身份硬禁] 不接触任何密码/验证码/cookie/凭据，不代实名、不代收款；API key 仅可从环境变量读取且不打印不落盘。 (source: 工作区 MEMORY.md 硬边界) {\"gate\": \"REVIEWER + RELEASE SIGN-OFF\", \"quality\": {\"checks\": {\"evidence_attached\": true, \"redline_checked\": true, \"risk_correct\": true}, \"score\": 100}, \"risk\": \"BLOCK\", \"score\": 0.855}"
+            }
+          ],
+          "knowledge_base": [
+            {
+              "id": "kb_conventions_v1",
+              "match_quality": "mid",
+              "metadata": {
+                "count": 12,
+                "datapack_id": "traceloom-datapack",
+                "title": "Project conventions digest"
+              },
+              "score": 0.496765,
+              "text": "[{\"applies_to\": [\"srv/deploy\", \"srv/ci-gate\", \"agents/release.py\"], \"id\": \"CONV-01\", \"priority\": \"P0\", \"source\": \"SpeedDemonII_官方规则核验与执行方案.md\", \"tags\": [\"global\", \"block\", \"race\"], \"text\": \"2027-01-29 23:00 北京前车仓维持零赛码；提前提交任何赛码会导致赛车停跑且后续 commit 删除仍算数。\", \"title\": \"零赛码红线\"}, {\"applies_to\": [\"srv/ci-gate\", \"agents/implementer.py\", \"agents/reviewer.py\"], \"id\": \"CONV-02\", \"priority\": \"P0\", \"source\": \"tools/check_foreign_libs.py --strict\", \"tags\": [\"global\", \"block\", \"compliance\"], \"text\": \"赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。\", \"title\": \"零外来库硬约束\"}, {\"applies_to\": [\"agents/planner.py\", \"agents/release.py\", \"srv/deploy\"], \"id\": \"CONV-03\", \"priority\": \"P0\", \"source\": \"工作区 MEMORY.md 硬边界\", \"tags\": [\"global\", \"block\", \"security\"], \"text\": \"不接触任何密码/验证码/cookie/凭据，不代实名、不代收款；API key 仅可从环境变量读取且不打印不落盘。\", \"title\": \"凭据与身份硬禁\"}, {\"applies_to\": [\"agents/planner.py\", \"agents/reviewer.py\", \"srv/ci-gate\"], \"id\": \"CONV-04\", \"priority\": \"P0\", \"source\": \"项目开发流程规范.md\", \"tags\": [\"global\", \"block\", \"sdlc\"], \"text\": \"需求文档过门禁 A、细节文档过门禁 B 后才可开发；开发完全完成后门禁 C 终审，P1 全修复并复审通过才过关。\", \"title\": \"两道前置评审门禁 + 终审\"}, {\"applies_to\": [\"core/graph.py\", \"srv/ci-gate\", \"agents/implementer.py\"], \"id\": \"CONV-05\", \"priority\": \"P1\", \"source\": \"speed-demon-practice CI --expected\", \"tags\": [\"global\", \"ci\", \"test\"], \"text\": \"每次改动必须通过 tiny/sample 逐字节 sha256 基线守卫，输出哈希变化需有明确理由与复审。\", \"title\": \"逐字节基线不退化\"}, {\"applies_to\": [\"agents/reviewer.py\", \"agents/release.py\", \"ui/console\"], \"id\": \"CONV-06\", \"priority\": \"P0\", \"source\": \"用户标准流程铁律（2026-12-24/28）\", \"tags\": [\"global\", \"block\", \"honesty\"], \"text\": \"不得把本地/代码测试通过写成真机验证通过，不得伪造实测数据或画面；未验证项须显式标注。\", \"title\": \"诚实区分本地与真机验证\"}, {\"applies_to\": [\"agents/release.py\", \"srv/ci-gate\"], \"id\": \"CONV-07\", \"priority\": \"P1\", \"source\": \"正赛48h执行手册.md §三\", \"tags\": [\"global\", \"trace\"], \"text\": \"自主 push 须记录改动摘要、守卫结论与 commit sha；三类高风险变更单独报备宿主。\", \"title\": \"授权留痕三要素\"}, {\"applies_to\": [\"agents/release.py\", \"srv/deploy\"], \"id\": \"CONV-08\", \"priority\": \"P1\", \"source\": \"race_push_ledger.py\", \"tags\": [\"global\", \"race\"], \"text\": \"约每 2h 一次有效 push 补 25% 油、100% 上限、空箱 50 mph；失败 push 按 −1% 线性/复利取保守叠加；不臆造油耗率。\", \"title\": \"保油节奏与失败罚则\"}, {\"applies_to\": [\"agents/planner.py\", \"agents/implementer.py\"], \"id\": \"CONV-09\", \"priority\": \"P2\", \"source\": \"变现方向评估_提交审核赏金类.md §七\", \"tags\": [\"global\", \"budget\"], \"text\": \"单场作品开发不超过 4 小时机时与既定积分预算，避免低胜率赛事耗尽资源。\", \"title\": \"单场 ≤4h 机时 + 积分预算\"}, {\"applies_to\": [\"ui/console\", \"agents/planner.py\"], \"id\": \"CONV-10\", \"priority\": \"P1\", \"source\": \"工作区长期记忆 · 获客渠道结论\", \"tags\": [\"global\", \"growth\"], \"text\": \"抖音 GK 内容卡渠道判死，禁止机械发卡凑进度；只以可回执的审核/到账结果作为进度判据。\", \"title\": \"发布≠获客≠变现\"}, {\"applies_to\": [\"srv/billing\", \"agents/release.py\"], \"id\": \"CONV-11\", \"priority\": \"P1\", \"source\": \"大陆个人收款通道_一手核实与操作指引.md\", \"tags\": [\"global\", \"finance\"], \"text\": \"收款开户/实名/KYC 一律推迟至中奖后收到官方通知再由宿主本人启动；主推银行电汇。\", \"title\": \"中奖前不主动开户\"}, {\"applies_to\": [\"agents/planner.py\", \"agents/implementer.py\"], \"id\": \"CONV-12\", \"priority\": \"P0\", \"source\": \"SpeedDemonII_官方规则核验与执行方案.md\", \"tags\": [\"global\", \"block\", \"race\"], \"text\": \"实时赛页 drops 与 CTF 规则禁止脚本/代理读取或操作，仅限人手；策略不依赖它们。\", \"title\": \"不碰 drops/CTF 人手禁区\"}]"
+            }
+          ],
+          "memory": [
+            {
+              "id": "mem_f5f48c6ddd919de4",
+              "match_quality": "low",
+              "metadata": {
+                "conv_id": "CONV-02",
+                "priority": "P0",
+                "source": "tools/check_foreign_libs.py --strict",
+                "tags": [
+                  "global",
+                  "block",
+                  "compliance"
+                ]
+              },
+              "score": 0.172235,
+              "text": "[CONV-02][P0][零外来库硬约束] 赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。 (source: tools/check_foreign_libs.py --strict)"
+            },
+            {
+              "id": "mem_a8796075bdd697a1",
+              "match_quality": "low",
+              "metadata": {
+                "conv_id": "LEARNED",
+                "priority": "P1",
+                "tags": [
+                  "shared",
+                  "trace"
+                ]
+              },
+              "score": 0.107353,
+              "text": "[LEARNED][P1][共享记忆验证] CHG-01 改动 core/rules.py 命中 8 条项目约定，需保留 decision trace 与证据 ID。"
+            },
+            {
+              "id": "mem_9d64592e7f6407f6",
+              "match_quality": "low",
+              "metadata": {
+                "conv_id": "CONV-03",
+                "priority": "P0",
+                "source": "工作区 MEMORY.md 硬边界",
+                "tags": [
+                  "global",
+                  "block",
+                  "security"
+                ]
+              },
+              "score": 0.067412,
+              "text": "[CONV-03][P0][凭据与身份硬禁] 不接触任何密码/验证码/cookie/凭据，不代实名、不代收款；API key 仅可从环境变量读取且不打印不落盘。 (source: 工作区 MEMORY.md 硬边界)"
+            }
+          ]
+        },
+        "match_quality": "high"
+      },
+      "conversation_id": "conv_c6c13b558ef27bff",
+      "hits": [],
+      "learned_memory_id": "mem_bced28656722e98c",
+      "learned_visible_to_reviewer": true,
+      "quality": {
+        "checks": {
+          "evidence_attached": true,
+          "redline_checked": true,
+          "risk_correct": true
+        },
+        "score": 100
+      },
+      "release": {
+        "artifact_bytes": 157,
+        "artifact_hash": "15b1e5e3a63b82c2065433c1a73932257ee7175aecfc5f4666193a3ba371500a",
+        "change_id": "CHG-02",
+        "gate": "AUTO",
+        "quality": {
+          "checks": {
+            "evidence_attached": true,
+            "redline_checked": true,
+            "risk_correct": true
+          },
+          "score": 100
+        },
+        "risk": "GO",
+        "token_comparison": {
+          "baseline_tokens": 245,
+          "saved_tokens": 140,
+          "saving_pct": 57.14,
+          "shared_tokens": 105
+        },
+        "turns": 3
+      },
+      "retrieved_memory_hits": 3
+    }
+  ],
+  "verification_boundary": "local backend verified; meko-cloud integration not verified"
+}
