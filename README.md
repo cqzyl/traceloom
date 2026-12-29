@@ -14,7 +14,7 @@ D:/development/python/python.exe src/cli.py selftest
 D:/development/python/python.exe src/cli.py demo
 ```
 
-`selftest` 应输出 `TRACELOOM_SELFTEST PASS tests=29 failures=0 errors=0`。
+`selftest` 应输出 `TRACELOOM_SELFTEST PASS tests=31 failures=0 errors=0`。
 `learning` 子命令可复跑 Meko 自学习闭环（真实云端需 `MEKO_API_KEY`）：
 
 ```bash
@@ -73,7 +73,7 @@ D:/development/python/python.exe src/cli.py demo --backend meko-cloud
 
 ## 验证边界（诚实声明）
 
-- **已验证**：Python 3.12 本地零依赖运行、**29/29 测试**、确定性输出、双后端工具面、无 `scope` 参数、无凭据落盘、2 分钟审计 ≤1,200 字；**真实 Meko Cloud MCP 3.2.4 握手、memory/context_search/conversation/artifact/token_usage/knowledgebase 两段上传端到端真回执**（`output/demo_cloud.json`）；**真实自学习闭环回执**（`output/selflearning_cloud.json`，如实记录无 band 升级）；**Theme 01 before/after 确定性代理指标**（`output/theme01_metrics_cloud.md`）；**93s demo 视频**（`output/traceloom_demo.mp4`）；**公开仓 `cqzyl/traceloom`**（匿名回读 public=True）。
+- **已验证**：Python 3.12 本地零依赖运行、**31/31 测试**、确定性输出、双后端工具面、无 `scope` 参数、无凭据落盘、2 分钟审计 ≤1,200 字；**真实 Meko Cloud MCP 3.2.4 握手、memory/context_search/conversation/artifact/token_usage/knowledgebase 两段上传端到端真回执**（`output/demo_cloud.json`）；**真实自学习闭环回执**（`output/selflearning_cloud.json`，如实记录无 band 升级）；**标准 MCP 客户端协议层连通性回执**（`output/mcp_protocol_probe.json`，双 header/49 工具/datapack_list，**不代表第三方编码工具已连接**）；**Theme 01 before/after 确定性代理指标**（`output/theme01_metrics_cloud.md`）；**93s demo 视频**（`output/traceloom_demo.mp4`）；**公开仓 `cqzyl/traceloom`**（匿名回读 public=True）。
 - **官方一手截止（2026-12-29 复核，已订正）**：`Jan 17, 2027, 9:30 AM PT (GMT-8)` ＝ **北京 2027-01-18 01:30**；聚合站 `11:59 PM PT / 北京 15:59` 口径作废。详见工作区《ContextCon_官方提交页一手复核与缺口清单_20261229.md》。
 - **未验证**：HackerEarth 报名/提交、≥2 个第三方 coding agent 真实连接（仅提供官方 `meko agent connect` 模板，见 `docs/07`）、Demo Day 是否要求真人 live demo、2 月确切公布日、奖金支付与到账（当前已验证营收 ¥0）；KB 索引异步可见性未断言。
 
@@ -88,5 +88,7 @@ D:/development/python/python.exe src/cli.py demo --backend meko-cloud
 - `docs/08-宿主报名与提交交接清单.md`（官方字段、可复制英文 Description 与提交前检查）
 - `docs/09-自学习闭环_需求与细节评审.md`（门禁 A/B + 自学习真实闭环设计）
 - `src/selflearning_loop.py`（Meko 自学习闭环，真回执不臆造提升）
+- `tools/mcp_protocol_probe.py`（标准 MCP 客户端协议层自检，边界仅限协议层）
+- `docs/10-协议层连通性自检_门禁记录.md`
 - `tools/make_demo_video.py`（从真实回执生成 ≤5min 视频的本地 ffmpeg 脚本）
 - `src/theme01_metrics.py`（从真实回执派生 before/after 指标）

@@ -347,6 +347,30 @@ class TestCollaboration(unittest.TestCase):
         self.assertIn("status_after", data)
         self.assertIn("verify", data)
 
+    def test_29_mcp_protocol_probe_headers_and_redaction(self):
+        sys.path.insert(0, str(SRC.parents[0] / "tools"))
+        import mcp_protocol_probe as p
+        headers = p.build_headers("mko_tkn_SECRET_SHOULD_NEVER_LEAK")
+        self.assertEqual(headers["User-Agent"], "meko-mcp-installer/1.0")
+        self.assertTrue(headers["Authorization"].startswith("Bearer mko_tkn_"))
+        redacted = p.redact("token=mko_tkn_SECRET_SHOULD_NEVER_LEAK", "mko_tkn_SECRET_SHOULD_NEVER_LEAK")
+        self.assertNotIn("mko_tkn_SECRET_SHOULD_NEVER_LEAK", redacted)
+        self.assertIn("<REDACTED>", redacted)
+        with self.assertRaises(p.ProtocolProbeError):
+            p.build_headers("")
+
+    def test_30_mcp_protocol_probe_evaluate(self):
+        sys.path.insert(0, str(SRC.parents[0] / "tools"))
+        import mcp_protocol_probe as p
+        init = {"result": {"protocolVersion": p.PROTOCOL_VERSION, "serverInfo": {"name": "meko", "version": "3.2.4"}}}
+        tools = {"result": {"protocolVersion": p.PROTOCOL_VERSION, "tools": [{"name": f"t{i}"} for i in range(49)]}}
+        packs = {"result": {"datapacks": [{"datapack_id": "uuid", "datapack_name": "dp"}]}}
+        r = p.evaluate(init, tools, packs, None, conversation_created=True)
+        self.assertTrue(r["all_pass"])
+        self.assertEqual(r["tool_count"], 49)
+        self.assertIn("NO third-party coding agent", r["verification_boundary"])
+        self.assertFalse(p.evaluate(init, {"result": {"tools": []}}, packs, None, False)["all_pass"])
+
 
 def run_all() -> bool:
     suite = unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])

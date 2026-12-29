@@ -1,0 +1,33 @@
+{
+  "all_pass": true,
+  "checks": {
+    "conversation_created": true,
+    "datapacks_listed": true,
+    "protocol_version_ok": true,
+    "server_info_present": true,
+    "tools_listed": true
+  },
+  "conversation_id": "8329d43e4c288d2161d3505c51a916b0",
+  "datapack_count": 1,
+  "datapacks": [
+    {
+      "datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5",
+      "datapack_name": "meko_default_datapack"
+    }
+  ],
+  "endpoint": "https://mcp.mekodata.ai/mcp",
+  "protocol_version": "2025-06-18",
+  "required_headers": [
+    "Authorization: Bearer <redacted>",
+    "User-Agent: meko-mcp-installer/1.0"
+  ],
+  "server_info": {
+    "name": "Meko MCP",
+    "version": "3.2.4",
+    "websiteUrl": "https://mekodata.ai"
+  },
+  "session_established": false,
+  "session_note": "server may be stateless; initialize + notifications/initialized handshake still verified",
+  "tool_count": 49,
+  "verification_boundary": "standard MCP client protocol layer + real Meko Cloud 3.2.4 verified; NO third-party coding agent (Claude Code/Cursor/Codex/OpenCode/Kiro) verified"
+}
