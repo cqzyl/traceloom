@@ -16,7 +16,15 @@
 | CHG-01 | BLOCK | 248 | 167 | 32.66% | 0→6 | 8 | 100/100 | True |
 | CHG-02 | GO | 245 | 157 | 35.92% | 0→0 | 0 | 100/100 | True |
 
-## 3. 未验证/不可主张
+## 3. Meko 自学习闭环（官方 `Use of Meko 30%` · learning 维度，真实回执）
+
+> 原始回执：`output/selflearning_cloud.json`（backend=`meko-cloud`，datapack `de2cd024-3ff7-4766-ba5d-9cbce02dffb5`）
+
+- `selflearning_status` quality.pct：**9% → 9%**
+- `selflearning_verify` 重放弱搜索：band **mid → mid**（band_upgraded=False）、best_score Δ=-0.0001、server_outcome=`worse`
+- 上下文补丁仅从 `data/sample_project.json` 约定 CONV-06, CONV-10, CONV-02, CONV-03 派生；**不主张 band 升级或质量分提升**，服务端 outcome 与实测字段并列陈述。
+
+## 4. 未验证/不可主张
 
 - 未接入第三方真实编码工具（Claude Code / Cursor / Codex），故「≥2 个不同编码 agent 产出一致代码」仅以 4 个自研确定性角色 + 官方 `meko agent connect` 配置模板覆盖，见 `docs/07-多工具连接与主题01对齐.md`。
 - 未测量真实生产违规数、真实 LLM tokenizer 计数、真机延迟与费用；无奖金到账（已验证营收 ¥0）。

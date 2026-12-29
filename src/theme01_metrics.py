@@ -58,6 +58,28 @@ def load_metrics(cloud: bool = True) -> dict[str, Any]:
         "shared_convention_injections": shared_injections,
         "injection_saving_pct": round(100.0 * (1 - shared_injections / baseline_injections), 2),
         "tasks": rows,
+        "selflearning": _selflearning_section(),
+    }
+
+
+def _selflearning_section() -> dict[str, Any] | None:
+    path = ROOT / "output" / "selflearning_cloud.json"
+    if not path.exists():
+        return None
+    p = json.loads(path.read_text(encoding="utf-8"))
+    v = p.get("verify_summary") or {}
+    return {
+        "source_receipt": "selflearning_cloud.json",
+        "backend": p.get("backend"),
+        "datapack_id": p.get("datapack_id"),
+        "quality_pct_before": p.get("status_before", {}).get("quality", {}).get("pct"),
+        "quality_pct_after": p.get("status_after", {}).get("quality", {}).get("pct"),
+        "band_before": v.get("band_before"),
+        "band_after": v.get("band_after"),
+        "band_upgraded": v.get("band_upgraded"),
+        "score_delta": v.get("score_delta"),
+        "server_outcome": v.get("server_outcome"),
+        "context_convention_ids": p.get("context_source", {}).get("convention_ids", []),
     }
 
 
@@ -85,9 +107,23 @@ def render_markdown(m: dict[str, Any]) -> str:
             f"{r['saving_pct']}% | {r['p0_hits_before']}→{r['p0_hits_after']} | "
             f"{r['convention_hits_after']} | {r['quality_after']}/100 | {r['cross_agent_visible']} |"
         )
+    sl = m.get("selflearning")
+    if sl:
+        lines += [
+            "",
+            "## 3. Meko 自学习闭环（官方 `Use of Meko 30%` · learning 维度，真实回执）",
+            "",
+            f"> 原始回执：`output/{sl['source_receipt']}`（backend=`{sl['backend']}`，datapack `{sl['datapack_id']}`）",
+            "",
+            f"- `selflearning_status` quality.pct：**{sl['quality_pct_before']}% → {sl['quality_pct_after']}%**",
+            f"- `selflearning_verify` 重放弱搜索：band **{sl['band_before']} → {sl['band_after']}**（band_upgraded={sl['band_upgraded']}）、"
+            f"best_score Δ={sl['score_delta']}、server_outcome=`{sl['server_outcome']}`",
+            f"- 上下文补丁仅从 `data/sample_project.json` 约定 {', '.join(sl['context_convention_ids'])} 派生；"
+            "**不主张 band 升级或质量分提升**，服务端 outcome 与实测字段并列陈述。",
+        ]
     lines += [
         "",
-        "## 3. 未验证/不可主张",
+        "## 4. 未验证/不可主张",
         "",
         "- 未接入第三方真实编码工具（Claude Code / Cursor / Codex），故「≥2 个不同编码 agent 产出一致代码」仅以 4 个自研确定性角色 + 官方 `meko agent connect` 配置模板覆盖，见 `docs/07-多工具连接与主题01对齐.md`。",
         "- 未测量真实生产违规数、真实 LLM tokenizer 计数、真机延迟与费用；无奖金到账（已验证营收 ¥0）。",

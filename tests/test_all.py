@@ -299,6 +299,54 @@ class TestCollaboration(unittest.TestCase):
             self.assertGreater(r["retrieved_memory_hits"], 0)
             self.assertTrue(r["cross_agent_visible"])
 
+    def test_25_selflearning_local_mirror(self):
+        from meko_adapter import LocalBackend
+        b = LocalBackend()
+        b.context_search("nonexistent topic alpha beta")
+        st = b.selflearning_status(last="7d")
+        self.assertEqual(st["quality"]["searches"], 1)
+        self.assertEqual(st["todos"][0]["id"], "add_context")
+        log = b.selflearning_query_log(band="all", last="7d")
+        self.assertEqual(log["total"], 1)
+        self.assertEqual(len(log["rows"]), 1)
+        self.assertEqual(b.selflearning_shortfalls("add_context")["total"], 1)
+        b.memory_add("nonexistent topic alpha beta: grounded rule text", agent_id="planner", datapack_id="default")
+        v = b.selflearning_verify(log_id=log["rows"][0]["id"])
+        self.assertEqual(v["band_before"], "low")
+        self.assertEqual(v["band_after"], "high")
+        self.assertTrue(v["improved"])
+
+    def test_26_selflearning_grounded_context(self):
+        import json
+        import selflearning_loop
+        project = json.loads((SRC.parents[0] / "data" / "sample_project.json").read_text(encoding="utf-8"))
+        text, ids = selflearning_loop.build_grounded_context("CHG-01 红线 约定 安全 门禁", project)
+        self.assertTrue(ids)
+        valid = {c["id"] for c in project["conventions"]}
+        self.assertTrue(set(ids).issubset(valid))
+        self.assertIn("[TraceLoom self-learning context patch]", text)
+        self.assertNotIn("mko_tkn_", text)
+
+    def test_27_selflearning_verify_requires_one_id(self):
+        from meko_adapter import LocalBackend, MekoBackendError
+        b = LocalBackend()
+        with self.assertRaises(MekoBackendError):
+            b.selflearning_verify()
+        with self.assertRaises(MekoBackendError):
+            b.selflearning_verify(log_id="a", test_prompt_id="b")
+
+    def test_28_selflearning_receipt_no_credentials_if_present(self):
+        path = SRC.parents[0] / "output" / "selflearning_cloud.json"
+        if not path.exists():
+            self.skipTest("selflearning cloud receipt not present in checkout")
+        text = path.read_text(encoding="utf-8")
+        self.assertNotIn("mko_tkn_", text)
+        data = json.loads(text)
+        self.assertEqual(data["backend"], "meko-cloud")
+        self.assertIn("status_before", data)
+        self.assertIn("status_after", data)
+        self.assertIn("verify", data)
+
 
 def run_all() -> bool:
     suite = unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])

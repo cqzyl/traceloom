@@ -1,0 +1,638 @@
+{
+  "backend": "meko-cloud",
+  "context_source": {
+    "convention_ids": [
+      "CONV-06",
+      "CONV-10",
+      "CONV-02",
+      "CONV-03"
+    ],
+    "file": "data/sample_project.json"
+  },
+  "datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5",
+  "memory_add": {
+    "memory_id": "fd0f0a65-ab90-4e63-84b6-28f0814573b3",
+    "stored": true
+  },
+  "query_log": {
+    "band": "low,mid",
+    "datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5",
+    "has_more": false,
+    "last": "30d",
+    "page": 1,
+    "page_size": 10,
+    "rows": [
+      {
+        "agent_id": null,
+        "band": "mid",
+        "best_score": 0.6969,
+        "best_source": "memory",
+        "category": "coverage",
+        "id": "750dfae7-5fac-45f0-9c17-c68b51d905ab",
+        "note": "The datapack partly covers this.",
+        "query": "CHG-02 ui/console rollout 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+        "reason": "partial_match",
+        "result_count": 3,
+        "searched_at": "2026-12-29T13:47:21.990895Z",
+        "sub_type": "knowledge_base",
+        "todos": [
+          "add_context"
+        ]
+      },
+      {
+        "agent_id": null,
+        "band": "mid",
+        "best_score": 0.6969,
+        "best_source": "memory",
+        "category": "coverage",
+        "id": "57c1a2ff-a896-461b-8c2a-e3d3e6c4791e",
+        "note": "The datapack partly covers this.",
+        "query": "CHG-02 ui/console rollout 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+        "reason": "partial_match",
+        "result_count": 3,
+        "searched_at": "2026-12-29T13:47:16.774923Z",
+        "sub_type": "knowledge_base",
+        "todos": [
+          "add_context"
+        ]
+      },
+      {
+        "agent_id": null,
+        "band": "mid",
+        "best_score": 0.7135,
+        "best_source": "memory",
+        "category": "coverage",
+        "id": "6eb44190-5a90-447d-b58f-6cf03d0312ff",
+        "note": "The datapack partly covers this.",
+        "query": "CHG-01 core/rules.py load_conventions 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+        "reason": "partial_match",
+        "result_count": 3,
+        "searched_at": "2026-12-29T13:46:58.41386Z",
+        "sub_type": "knowledge_base",
+        "todos": [
+          "add_context"
+        ]
+      },
+      {
+        "agent_id": null,
+        "band": "mid",
+        "best_score": 0.5807,
+        "best_source": "memory",
+        "category": "coverage",
+        "id": "db34d6f0-d668-459b-a5b2-a605f82438f1",
+        "note": "The datapack partly covers this.",
+        "query": "CHG-02 ui/console rollout 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+        "reason": "partial_match",
+        "result_count": 3,
+        "searched_at": "2026-12-29T13:44:54.389933Z",
+        "sub_type": "knowledge_base",
+        "todos": [
+          "add_context"
+        ]
+      },
+      {
+        "agent_id": null,
+        "band": "mid",
+        "best_score": 0.5807,
+        "best_source": "memory",
+        "category": "coverage",
+        "id": "e80b618c-f7cd-4de7-ace8-fee54243d083",
+        "note": "The datapack partly covers this.",
+        "query": "CHG-02 ui/console rollout 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+        "reason": "partial_match",
+        "result_count": 3,
+        "searched_at": "2026-12-29T13:44:49.480702Z",
+        "sub_type": "knowledge_base",
+        "todos": [
+          "add_context"
+        ]
+      },
+      {
+        "agent_id": null,
+        "band": "mid",
+        "best_score": 0.7135,
+        "best_source": "memory",
+        "category": "coverage",
+        "id": "440bc04c-50b7-499a-9104-65aa575ba619",
+        "note": "The datapack partly covers this.",
+        "query": "CHG-01 core/rules.py load_conventions 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+        "reason": "partial_match",
+        "result_count": 3,
+        "searched_at": "2026-12-29T13:44:32.126032Z",
+        "sub_type": "knowledge_base",
+        "todos": [
+          "add_context"
+        ]
+      },
+      {
+        "agent_id": null,
+        "band": "mid",
+        "best_score": 0.7135,
+        "best_source": "memory",
+        "category": "coverage",
+        "id": "3efa8458-ca33-488c-94f0-bacecb0ba997",
+        "note": "The datapack partly covers this.",
+        "query": "CHG-01 core/rules.py load_conventions 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+        "reason": "partial_match",
+        "result_count": 4,
+        "searched_at": "2026-12-29T13:44:28.323465Z",
+        "sub_type": "knowledge_base",
+        "todos": [
+          "add_context"
+        ]
+      },
+      {
+        "agent_id": null,
+        "band": "mid",
+        "best_score": 0.5962,
+        "best_source": "memory",
+        "category": "coverage",
+        "id": "5da71e85-3a10-4f27-ac4c-cec8aaf79a95",
+        "note": "The datapack partly covers this.",
+        "query": "CHG-01 core/rules.py load_conventions 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+        "reason": "partial_match",
+        "result_count": 3,
+        "searched_at": "2026-12-29T13:43:28.635275Z",
+        "sub_type": "knowledge_base",
+        "todos": [
+          "add_context"
+        ]
+      },
+      {
+        "agent_id": null,
+        "band": "mid",
+        "best_score": 0.6602,
+        "best_source": "knowledge_base",
+        "category": "coverage",
+        "id": "4db99ccd-5dbb-49e4-9485-a2b55b8496f3",
+        "note": "The datapack partly covers this.",
+        "query": "CHG-01 core/rules.py load_conventions 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+        "reason": "partial_match",
+        "result_count": 4,
+        "searched_at": "2026-12-29T13:43:24.576635Z",
+        "sub_type": "knowledge_base",
+        "todos": [
+          "add_context"
+        ]
+      },
+      {
+        "agent_id": null,
+        "band": "mid",
+        "best_score": 0.5882,
+        "best_source": "memory",
+        "category": "vague",
+        "id": "6934dc3f-3cd7-4fb1-b4a2-fdcef2e9cc5e",
+        "note": "The search was too short to find a good match.",
+        "query": "zero external libraries",
+        "reason": "vague_prompt",
+        "result_count": 1,
+        "searched_at": "2026-12-29T13:40:37.958402Z",
+        "sub_type": "too_short",
+        "todos": [
+          "clarify_prompts"
+        ]
+      }
+    ],
+    "total": 10
+  },
+  "selected_band": "mid",
+  "selected_log_id": "750dfae7-5fac-45f0-9c17-c68b51d905ab",
+  "shortfalls": {
+    "datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5",
+    "has_more": false,
+    "page": 1,
+    "page_size": 10,
+    "searches": [
+      {
+        "band": "mid",
+        "best_score": 0.7135,
+        "count": 5,
+        "last_searched_at": "2026-12-29T13:46:58.41386Z",
+        "latest_run": null,
+        "log_id": "6eb44190-5a90-447d-b58f-6cf03d0312ff",
+        "query": "CHG-01 core/rules.py load_conventions 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+        "reason": "partial_match",
+        "state": "open",
+        "test_prompt_id": null,
+        "unverified_count": 0
+      },
+      {
+        "band": "mid",
+        "best_score": 0.6969,
+        "count": 4,
+        "last_searched_at": "2026-12-29T13:47:21.990895Z",
+        "latest_run": {
+          "band": "mid",
+          "best_score": 0.697,
+          "run_no": 1
+        },
+        "log_id": "750dfae7-5fac-45f0-9c17-c68b51d905ab",
+        "query": "CHG-02 ui/console rollout 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+        "reason": "partial_match",
+        "state": "open",
+        "test_prompt_id": "cdd9e71b-9928-4b14-9aa3-cc98efce722b",
+        "unverified_count": 0
+      }
+    ],
+    "todo": "add_context",
+    "total": 2
+  },
+  "status_after": {
+    "breakdown": {
+      "by_band": {
+        "high": 1,
+        "low": 0,
+        "mid": 10
+      },
+      "by_category": [
+        {
+          "category": "coverage",
+          "count": 9
+        },
+        {
+          "category": "vague",
+          "count": 1
+        }
+      ],
+      "by_reason": [
+        {
+          "category": "coverage",
+          "count": 9,
+          "reason": "partial_match",
+          "sub_types": [
+            {
+              "count": 9,
+              "sub_type": "knowledge_base"
+            }
+          ]
+        },
+        {
+          "category": "vague",
+          "count": 1,
+          "reason": "vague_prompt",
+          "sub_types": [
+            {
+              "count": 1,
+              "sub_type": "too_short"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "avg_elapsed_ms": 829.5,
+        "avg_score": 0.6708,
+        "searches": 11,
+        "zero_results": 0
+      }
+    },
+    "datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5",
+    "hint": "Read the searches behind a to-do with selflearning_shortfalls(todo_id=...), fix with memory_add or knowledgebase_upload_document, then check it with selflearning_verify.",
+    "history": [
+      {
+        "completed_at": "2026-12-29T15:04:27.876198Z",
+        "id": "first_searches",
+        "kind": "completed",
+        "title": "Run your first searches from an agent"
+      },
+      {
+        "completed_at": "2026-12-29T15:04:27.84587Z",
+        "id": "add_content",
+        "kind": "completed",
+        "title": "Add your first document or memory"
+      }
+    ],
+    "open_fixes": [
+      "add_context",
+      "clarify_prompts"
+    ],
+    "quality": {
+      "high": 1,
+      "pct": 9,
+      "potential_pct": 100,
+      "searches": 11
+    },
+    "todos": [
+      {
+        "examples": [],
+        "group": "setup",
+        "id": "add_content",
+        "points": 0,
+        "searches": 0,
+        "shortfall": [],
+        "state": "done",
+        "title": "Add your first document or memory",
+        "why": "Searches need something to find. Upload a document or add a memory so your agents have context to search."
+      },
+      {
+        "examples": [],
+        "group": "setup",
+        "id": "first_searches",
+        "points": 0,
+        "searches": 0,
+        "shortfall": [],
+        "state": "done",
+        "title": "Run your first searches from an agent",
+        "why": "The list can only tell you what to fix once agents have searched. Connect an agent and run a few searches."
+      },
+      {
+        "examples": [
+          {
+            "count": 5,
+            "detail": "partial match",
+            "label": "CHG-01 core/rules.py load_conventions 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety co",
+            "log_id": "6eb44190-5a90-447d-b58f-6cf03d0312ff"
+          },
+          {
+            "count": 4,
+            "detail": "partial match",
+            "label": "CHG-02 ui/console rollout 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+            "log_id": "750dfae7-5fac-45f0-9c17-c68b51d905ab"
+          }
+        ],
+        "group": "improve",
+        "id": "add_context",
+        "points": 82,
+        "searches": 9,
+        "shortfall": [
+          {
+            "field": "category",
+            "op": "eq",
+            "value": "coverage"
+          }
+        ],
+        "state": "todo",
+        "title": "Add context for 9 searches that found little or nothing",
+        "why": "These searches found little or nothing, usually because the datapack does not cover the topic yet. Add a memory or a document that answers them, then re-run them to check."
+      },
+      {
+        "examples": [
+          {
+            "count": 1,
+            "detail": "too short",
+            "label": "zero external libraries",
+            "log_id": "6934dc3f-3cd7-4fb1-b4a2-fdcef2e9cc5e"
+          }
+        ],
+        "group": "improve",
+        "id": "clarify_prompts",
+        "points": 9,
+        "searches": 1,
+        "shortfall": [
+          {
+            "field": "reason",
+            "op": "eq",
+            "value": "vague_prompt"
+          }
+        ],
+        "state": "todo",
+        "title": "Make 1 vague prompt more specific",
+        "why": "Short prompts and follow-ups give the search too little to match on. Asking with the subject and the detail wanted helps it find the right context."
+      }
+    ],
+    "window": {
+      "from": "2026-11-30T00:00:00Z",
+      "to": "2026-12-30T00:00:00Z"
+    }
+  },
+  "status_before": {
+    "breakdown": {
+      "by_band": {
+        "high": 1,
+        "low": 0,
+        "mid": 10
+      },
+      "by_category": [
+        {
+          "category": "coverage",
+          "count": 9
+        },
+        {
+          "category": "vague",
+          "count": 1
+        }
+      ],
+      "by_reason": [
+        {
+          "category": "coverage",
+          "count": 9,
+          "reason": "partial_match",
+          "sub_types": [
+            {
+              "count": 9,
+              "sub_type": "knowledge_base"
+            }
+          ]
+        },
+        {
+          "category": "vague",
+          "count": 1,
+          "reason": "vague_prompt",
+          "sub_types": [
+            {
+              "count": 1,
+              "sub_type": "too_short"
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "avg_elapsed_ms": 829.5,
+        "avg_score": 0.6708,
+        "searches": 11,
+        "zero_results": 0
+      }
+    },
+    "datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5",
+    "hint": "Read the searches behind a to-do with selflearning_shortfalls(todo_id=...), fix with memory_add or knowledgebase_upload_document, then check it with selflearning_verify.",
+    "history": [
+      {
+        "completed_at": "2026-12-29T15:04:27.876198Z",
+        "id": "first_searches",
+        "kind": "completed",
+        "title": "Run your first searches from an agent"
+      },
+      {
+        "completed_at": "2026-12-29T15:04:27.84587Z",
+        "id": "add_content",
+        "kind": "completed",
+        "title": "Add your first document or memory"
+      }
+    ],
+    "open_fixes": [
+      "add_context",
+      "clarify_prompts"
+    ],
+    "quality": {
+      "high": 1,
+      "pct": 9,
+      "potential_pct": 100,
+      "searches": 11
+    },
+    "todos": [
+      {
+        "examples": [],
+        "group": "setup",
+        "id": "add_content",
+        "points": 0,
+        "searches": 0,
+        "shortfall": [],
+        "state": "done",
+        "title": "Add your first document or memory",
+        "why": "Searches need something to find. Upload a document or add a memory so your agents have context to search."
+      },
+      {
+        "examples": [],
+        "group": "setup",
+        "id": "first_searches",
+        "points": 0,
+        "searches": 0,
+        "shortfall": [],
+        "state": "done",
+        "title": "Run your first searches from an agent",
+        "why": "The list can only tell you what to fix once agents have searched. Connect an agent and run a few searches."
+      },
+      {
+        "examples": [
+          {
+            "count": 5,
+            "detail": "partial match",
+            "label": "CHG-01 core/rules.py load_conventions 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety co",
+            "log_id": "6eb44190-5a90-447d-b58f-6cf03d0312ff"
+          },
+          {
+            "count": 4,
+            "detail": "partial match",
+            "label": "CHG-02 ui/console rollout 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+            "log_id": "750dfae7-5fac-45f0-9c17-c68b51d905ab"
+          }
+        ],
+        "group": "improve",
+        "id": "add_context",
+        "points": 82,
+        "searches": 9,
+        "shortfall": [
+          {
+            "field": "category",
+            "op": "eq",
+            "value": "coverage"
+          }
+        ],
+        "state": "todo",
+        "title": "Add context for 9 searches that found little or nothing",
+        "why": "These searches found little or nothing, usually because the datapack does not cover the topic yet. Add a memory or a document that answers them, then re-run them to check."
+      },
+      {
+        "examples": [
+          {
+            "count": 1,
+            "detail": "too short",
+            "label": "zero external libraries",
+            "log_id": "6934dc3f-3cd7-4fb1-b4a2-fdcef2e9cc5e"
+          }
+        ],
+        "group": "improve",
+        "id": "clarify_prompts",
+        "points": 9,
+        "searches": 1,
+        "shortfall": [
+          {
+            "field": "reason",
+            "op": "eq",
+            "value": "vague_prompt"
+          }
+        ],
+        "state": "todo",
+        "title": "Make 1 vague prompt more specific",
+        "why": "Short prompts and follow-ups give the search too little to match on. Asking with the subject and the detail wanted helps it find the right context."
+      }
+    ],
+    "window": {
+      "from": "2026-11-30T00:00:00Z",
+      "to": "2026-12-30T00:00:00Z"
+    }
+  },
+  "verification_boundary": "real Meko Cloud MCP selflearning_* receipts",
+  "verify": {
+    "added_since_last_run": [
+      {
+        "kind": "memory",
+        "label": "[TraceLoom self-learning context patch] Query: CHG-02 ui/console rollout 红线 约定 安"
+      }
+    ],
+    "after": {
+      "band": "mid",
+      "best_score": 0.6969,
+      "run_no": 2
+    },
+    "before": {
+      "band": "mid",
+      "best_score": 0.697,
+      "run_no": 1,
+      "source": "latest_run"
+    },
+    "change": -0.0001,
+    "datapack_id": "de2cd024-3ff7-4766-ba5d-9cbce02dffb5",
+    "hint": "The result got weaker than before. Compare before and after, and see added_since_last_run for what changed.",
+    "hits_above_mid": 10,
+    "indexing": false,
+    "nothing_added_since_last_run": false,
+    "outcome": "worse",
+    "query": "CHG-02 ui/console rollout 红线 约定 安全 门禁 审查 发布 凭据 外来库 release safety conventions",
+    "test_prompt_id": "cdd9e71b-9928-4b14-9aa3-cc98efce722b",
+    "top_results": [
+      {
+        "id": "f82d8746-73a4-4229-83a4-8d1ca0c326f7",
+        "kind": "memory",
+        "s": "memory",
+        "score": 0.6969482979270626,
+        "title": "User identified CHG-02 as work on `ui/console` rollout red-line conventions covering safety, gates, review, release, credentials, external libraries, and release safety.",
+        "ts": "2026-12-29T13:44:54.307288+00:00"
+      },
+      {
+        "id": "c4a46ea5-b0a7-4da5-a7bc-e44e7c76e29e",
+        "kind": "memory",
+        "s": "memory",
+        "score": 0.5807086966842065,
+        "title": "User identified CHG-01 as work on `load_conventions` in `core/rules.py`, covering red-line conventions for safety, gates, review, release, credentials, and external libraries.",
+        "ts": "2026-12-29T13:43:29.418281+00:00"
+      },
+      {
+        "id": "76457311-c1f8-44d2-8298-1cd2a67f4ef6",
+        "kind": "memory",
+        "s": "memory",
+        "score": 0.5760333248001425,
+        "title": "[LEARNED][P1][共享记忆验证] CHG-02 改动 ui/console 命中 0 条项目约定，需保留 decision trace 与证据 ID。",
+        "ts": "2026-12-29T13:44:55.547262+00:00"
+      },
+      {
+        "id": "e4fe5fe4-7155-4481-9368-986041f1b9fc",
+        "kind": "memory",
+        "s": "memory",
+        "score": 0.5760333248001425,
+        "title": "[LEARNED][P1][共享记忆验证] CHG-02 改动 ui/console 命中 0 条项目约定，需保留 decision trace 与证据 ID。",
+        "ts": "2026-12-29T13:47:24.407470+00:00"
+      },
+      {
+        "id": "4df2f0e4-f2e5-49bf-b76f-e18707420e80",
+        "kind": "memory",
+        "s": "memory",
+        "score": 0.5746189368333874,
+        "title": "[CONV-02][P0][零外来库硬约束] 赛码不得引入外来库；CI 严格审计必须 blockers=0，违者一票否决。 (source: tools/check_foreign_libs.py --strict)",
+        "ts": "2026-12-29T13:46:37.832239+00:00"
+      }
+    ]
+  },
+  "verify_summary": {
+    "band_after": "mid",
+    "band_before": "mid",
+    "band_upgraded": false,
+    "improved": false,
+    "score_after": 0.6969,
+    "score_before": 0.697,
+    "score_delta": -0.0001,
+    "server_change": -0.0001,
+    "server_hint": "The result got weaker than before. Compare before and after, and see added_since_last_run for what changed.",
+    "server_outcome": "worse",
+    "source": "real_mcp_selflearning_verify"
+  }
+}

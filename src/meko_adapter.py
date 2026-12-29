@@ -135,6 +135,21 @@ class MekoBackend:
     def knowledge_add(self, text: str, doc_id: str, metadata: dict[str, Any] | None = None) -> dict[str, Any]:
         raise NotImplementedError
 
+    def selflearning_status(self, datapack_id: str = "", last: str = "", conversation_id: str = "") -> dict[str, Any]:
+        raise NotImplementedError
+
+    def selflearning_query_log(self, band: str = "all", last: str = "7d", page: int = 1,
+                               datapack_id: str = "", conversation_id: str = "") -> dict[str, Any]:
+        raise NotImplementedError
+
+    def selflearning_shortfalls(self, todo_id: str, datapack_id: str = "", last: str = "",
+                                page: int = 1, conversation_id: str = "") -> dict[str, Any]:
+        raise NotImplementedError
+
+    def selflearning_verify(self, log_id: str = "", test_prompt_id: str = "",
+                            datapack_id: str = "", conversation_id: str = "") -> dict[str, Any]:
+        raise NotImplementedError
+
 
 class LocalBackend(MekoBackend):
     """Meko 工具面的离线确定性镜像（内存态，可序列化快照）。"""
@@ -146,6 +161,7 @@ class LocalBackend(MekoBackend):
         self.conversations: dict[str, dict[str, Any]] = {}
         self.artifacts: dict[str, dict[str, Any]] = {}
         self.token_usage: list[dict[str, Any]] = []
+        self.query_log: list[dict[str, Any]] = []
         self.usage: dict[str, int] = {k: 0 for k in FREE_QUOTA}
 
     def _check_quota(self, metric: str) -> None:
@@ -199,8 +215,56 @@ class LocalBackend(MekoBackend):
                     convo_rows.append({"id": msg["message_id"], "text": f"{msg['input']} {msg['output']}", "metadata": {}})
             buckets["conversation"] = self._rank(query, convo_rows, limit)
         top = max((r["score"] for rows in buckets.values() for r in rows), default=0.0)
+        band = "high" if top >= 0.7 else ("mid" if top >= 0.35 else "low")
+        self.query_log.append({"id": hashlib.sha256(f"{query}|{len(self.query_log)}".encode("utf-8")).hexdigest(),
+                               "query": query, "band": band, "best_score": top,
+                               "result_count": sum(len(r) for r in buckets.values()),
+                               "reason": None if band == "high" else "partial_match",
+                               "category": None if band == "high" else "coverage",
+                               "todos": [] if band == "high" else ["add_context"]})
         return {"buckets": buckets, "best_score": top, "match_quality": match_quality(top),
                 "agent_hint": _hint(buckets)}
+
+    def selflearning_status(self, datapack_id: str = "", last: str = "", conversation_id: str = "") -> dict[str, Any]:
+        rows = self.query_log
+        high = sum(1 for r in rows if r["band"] == "high")
+        weak = [r for r in rows if r["band"] != "high"]
+        return {"datapack_id": datapack_id or self.default_datapack, "window": {"last": last or "14d"},
+                "quality": {"pct": round(100.0 * high / len(rows), 2) if rows else 100.0,
+                            "potential_pct": 100, "searches": len(rows), "high": high},
+                "todos": [{"id": "add_context", "group": "improve",
+                           "state": "todo" if weak else "done", "searches": len(weak),
+                           "points": len(weak) * 9, "shortfall": [{"field": "category", "op": "eq", "value": "coverage"}],
+                           "examples": [{"log_id": r["id"], "label": r["query"][:120], "count": 1} for r in weak[:5]]}]}
+
+    def selflearning_query_log(self, band: str = "all", last: str = "7d", page: int = 1,
+                               datapack_id: str = "", conversation_id: str = "") -> dict[str, Any]:
+        wanted = set(band.split(",")) if band != "all" else {"low", "mid", "high"}
+        rows = [r for r in self.query_log if r["band"] in wanted]
+        start = (page - 1) * 10
+        return {"datapack_id": datapack_id or self.default_datapack, "band": band, "last": last,
+                "page": page, "page_size": 10, "total": len(rows), "has_more": len(rows) > start + 10,
+                "rows": rows[start:start + 10]}
+
+    def selflearning_shortfalls(self, todo_id: str, datapack_id: str = "", last: str = "",
+                                page: int = 1, conversation_id: str = "") -> dict[str, Any]:
+        rows = [r for r in self.query_log if todo_id in r["todos"]]
+        start = (page - 1) * 10
+        return {"todo_id": todo_id, "datapack_id": datapack_id or self.default_datapack,
+                "page": page, "total": len(rows), "rows": rows[start:start + 10]}
+
+    def selflearning_verify(self, log_id: str = "", test_prompt_id: str = "",
+                            datapack_id: str = "", conversation_id: str = "") -> dict[str, Any]:
+        if bool(log_id) == bool(test_prompt_id):
+            raise MekoBackendError("selflearning_verify requires exactly one of log_id or test_prompt_id")
+        row = next((r for r in self.query_log if r["id"] == log_id or r["id"] == test_prompt_id), None)
+        if row is None:
+            raise MekoBackendError("selflearning_verify log_id not found")
+        after = self._rank(row["query"], self.memories + self.knowledge_base, 10)
+        after_band = "high" if (after[0]["score"] if after else 0.0) >= 0.7 else ("mid" if (after[0]["score"] if after else 0.0) >= 0.35 else "low")
+        return {"log_id": row["id"], "band_before": row["band"],
+                "band_after": after_band, "improved": after_band == "high" and row["band"] != "high",
+                "source": "local_deterministic_mirror"}
 
     def conversation_create(self, session_id: str, agent_id: str = "meko_agent", datapack_id: str = "default", title: str = "") -> dict[str, Any]:
         cid = "conv_" + _sha256(f"{datapack_id}|{session_id}")[:16]
@@ -582,6 +646,29 @@ class MekoCloudBackend(MekoBackend):
         return {"content_hash": content_hash, "filename": raw.get("filename", ""),
                 "size": int(raw.get("size_bytes", len(base64.b64decode(b64)) if b64 else 0)),
                 "content": base64.b64decode(b64).decode("utf-8") if b64 else ""}
+
+    def selflearning_status(self, datapack_id: str = "", last: str = "", conversation_id: str = "") -> dict[str, Any]:
+        return self._call("selflearning_status", {"datapack_id": datapack_id, "last": last,
+                                                  "conversation_id": conversation_id})
+
+    def selflearning_query_log(self, band: str = "all", last: str = "7d", page: int = 1,
+                               datapack_id: str = "", conversation_id: str = "") -> dict[str, Any]:
+        return self._call("selflearning_query_log", {"band": band, "last": last, "page": page,
+                                                     "datapack_id": datapack_id, "conversation_id": conversation_id})
+
+    def selflearning_shortfalls(self, todo_id: str, datapack_id: str = "", last: str = "",
+                                page: int = 1, conversation_id: str = "") -> dict[str, Any]:
+        if not todo_id:
+            raise MekoBackendError("selflearning_shortfalls requires todo_id")
+        return self._call("selflearning_shortfalls", {"todo_id": todo_id, "datapack_id": datapack_id,
+                                                      "last": last, "page": page, "conversation_id": conversation_id})
+
+    def selflearning_verify(self, log_id: str = "", test_prompt_id: str = "",
+                            datapack_id: str = "", conversation_id: str = "") -> dict[str, Any]:
+        if bool(log_id) == bool(test_prompt_id):
+            raise MekoBackendError("selflearning_verify requires exactly one of log_id or test_prompt_id")
+        return self._call("selflearning_verify", {"log_id": log_id, "test_prompt_id": test_prompt_id,
+                                                  "datapack_id": datapack_id, "conversation_id": conversation_id})
 
 
 def make_backend(name: str = "local", **kwargs: Any) -> MekoBackend:

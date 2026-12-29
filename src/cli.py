@@ -43,7 +43,7 @@ def run_demo(backend_name: str = "local") -> dict[str, object]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="TraceLoom / ContextCon Theme 01")
-    parser.add_argument("command", choices=["selftest", "demo", "probe"])
+    parser.add_argument("command", choices=["selftest", "demo", "probe", "learning"])
     parser.add_argument("--backend", choices=["local", "meko-cloud"], default="local")
     args = parser.parse_args()
     if args.command == "selftest":
@@ -54,6 +54,16 @@ def main() -> int:
         if args.command == "probe":
             backend = make_backend("meko-cloud")
             print(json.dumps(backend.probe(), indent=2, ensure_ascii=False))
+            return 0
+        if args.command == "learning":
+            from selflearning_loop import run_loop
+            p = run_loop(args.backend)
+            v = p["verify_summary"]
+            print(f"SELFLEARNING_LOOP PASS backend={args.backend} log_id={p['selected_log_id']} "
+                  f"band={v['band_before']}->{v['band_after']} band_upgraded={v['band_upgraded']} "
+                  f"score_delta={v['score_delta']} server_outcome={v['server_outcome']} "
+                  f"quality={p['status_before'].get('quality', {}).get('pct')}%->"
+                  f"{p['status_after'].get('quality', {}).get('pct')}%")
             return 0
         payload = run_demo(args.backend)
     except MekoBackendError as exc:
