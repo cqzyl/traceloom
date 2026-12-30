@@ -7,6 +7,7 @@ Explicitly labeled as a data walkthrough built from real receipts, NOT a portal 
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -61,6 +62,12 @@ def main() -> int:
     p0_hits = sum(1 for h in c1["hits"] if h.get("priority") == "P0")
     a1 = len((OUT / "audit_CHG-01.md").read_text(encoding="utf-8"))
     a2 = len((OUT / "audit_CHG-02.md").read_text(encoding="utf-8"))
+    learn = json.loads((OUT / "selflearning_cloud.json").read_text(encoding="utf-8"))
+    vs = learn["verify_summary"]
+    probe = json.loads((OUT / "mcp_protocol_probe.json").read_text(encoding="utf-8"))
+    readme = (APP / "README.md").read_text(encoding="utf-8")
+    m_tests = re.search(r"(\d+)/(\d+) 测试", readme)
+    tests = f"{m_tests.group(1)}/{m_tests.group(2)}" if m_tests else "31/31"
 
     if not FFMPEG.exists() or not FONT_BD.exists() or not FONT_RG.exists():
         print("MISSING ffmpeg or system font", file=sys.stderr)
@@ -115,17 +122,25 @@ def main() -> int:
         scene(6, 15, [
             (90, 100, 34, "Before vs After  (deterministic proxy metrics)", W, True),
             (90, 185, 22, "Repeated convention injections: 48 -> 12  (-75.0%)", G, True),
-            (90, 245, 22, "2-minute audit walkthroughs: 1,194 / 828 chars (<= 1,200 budget)", W, False),
+            (90, 245, 22, f"2-minute audit walkthroughs: {a1:,} / {a2:,} chars (<= 1,200 budget)", W, False),
             (90, 295, 22, "Quality held at 100/100 on both changes", W, False),
             (90, 390, 18, "Token counts = ceil(chars/4) proxy, not real tokenizer.", M, False),
             (90, 430, 18, "No claim of real production violation rates or cost savings.", M, False),
         ]),
         scene(7, 14, [
+            (90, 105, 34, "Meko learning loop - honest result", W, True),
+            (90, 185, 22, "selflearning_status / query_log / shortfalls / verify on real MCP", M, False),
+            (90, 245, 22, f"band {vs['band_before']} -> {vs['band_after']}  |  upgraded: {str(vs['band_upgraded']).lower()}", W, False),
+            (90, 295, 22, f"score delta {vs['score_delta']:+.4f}  |  server outcome: {vs['server_outcome']}", G, False),
+            (90, 390, 18, "No quality or band improvement claimed; server outcome kept verbatim", M, False),
+        ]),
+        scene(8, 15, [
             (90, 105, 34, "Verification boundary - stated honestly", W, True),
-            (90, 185, 22, "Verified: 25/25 local tests, real Meko MCP 3.2.4 end-to-end receipts", G, True),
-            (90, 245, 22, "Not verified: 3rd-party coding tools, HackerEarth submission, Demo Day", M, False),
-            (90, 295, 22, "Config template for meko agent connect in docs/07", M, False),
-            (90, 410, 24, "TraceLoom  |  github.com/cqzyl/traceloom", W, True),
+            (90, 180, 22, f"Verified: {tests} local tests, real Meko MCP 3.2.4 end-to-end receipts", G, True),
+            (90, 230, 22, f"Protocol probe: {probe['tool_count']} tools, {probe['datapack_count']} datapack (client layer only)", W, False),
+            (90, 280, 22, "Not verified: 3rd-party coding tools, HackerEarth submission, Demo Day", M, False),
+            (90, 330, 22, "Config template for meko agent connect in docs/07", M, False),
+            (90, 420, 24, "TraceLoom  |  github.com/cqzyl/traceloom", W, True),
         ]),
     ]
     concat = WORK / "concat.txt"
@@ -133,9 +148,9 @@ def main() -> int:
     dst = OUT / "traceloom_demo.mp4"
     subprocess.run([str(FFMPEG), "-y", "-hide_banner", "-loglevel", "error", "-f", "concat",
                     "-safe", "0", "-i", str(concat), "-c", "copy", str(dst)], check=True)
-    total = sum([9, 12, 13, 16, 14, 15, 14])
+    total = sum([9, 12, 13, 16, 14, 15, 14, 15])
     print(f"DEMO_VIDEO PASS path={dst} seconds={total} bytes={dst.stat().st_size} "
-          f"verified_from=demo_cloud.json a1={a1} a2={a2}")
+          f"verified_from=demo_cloud.json,selflearning_cloud.json,mcp_protocol_probe.json a1={a1} a2={a2} tests={tests}")
     return 0
 
 

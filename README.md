@@ -3,8 +3,8 @@
 > ContextCon: Remember Everything · Theme 01 **Coding agents and ADLC**
 > 构建于 **Meko by YugabyteDB** 之上：四个编码 agent（Planner / Implementer / Reviewer / Release）共享同一 datapack 的工程约定、决策记录与 token 用量，避免每个 agent 每次会话从零重学。
 >
-> - **公开仓**：https://github.com/cqzyl/traceloom （commit `48795af3d8b0`）
-> - **≤5min Demo 视频**：`output/traceloom_demo.mp4`（93 秒，基于真实 Meko Cloud 回执生成的数据演示，非 Portal 录屏）
+> - **公开仓**：https://github.com/cqzyl/traceloom （以远端 `main` 当前 HEAD 为准）
+> - **≤5min Demo 视频**：`output/traceloom_demo.mp4`（108 秒，基于真实 Meko Cloud 回执生成的数据演示，非 Portal 录屏）
 > - **官方截止**：2027-01-18 01:30 北京（`Jan 17, 2027 9:30 AM PT (GMT-8)`，官方页一手复核）
 
 ## 快速开始（零第三方依赖，Python 3.12）
@@ -91,4 +91,5 @@ D:/development/python/python.exe src/cli.py demo --backend meko-cloud
 - `tools/mcp_protocol_probe.py`（标准 MCP 客户端协议层自检，边界仅限协议层）
 - `docs/10-协议层连通性自检_门禁记录.md`
 - `tools/make_demo_video.py`（从真实回执生成 ≤5min 视频的本地 ffmpeg 脚本）
+- `tools/submission_preflight.py`（提交前完备性自检：视频时长/公开仓/官方截止/证据包/31 测试/凭据零泄漏/门禁记录/视频新鲜度，输出 `output/submission_preflight.md`）
 - `src/theme01_metrics.py`（从真实回执派生 before/after 指标）

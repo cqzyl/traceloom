@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-30T09:05:18+08:00",
+  "app": "TraceLoom",
+  "repo": "https://github.com/cqzyl/traceloom",
+  "official_deadline_bj": "2027-01-18 01:30",
+  "checks_total": 11,
+  "pass": 11,
+  "warn": 0,
+  "fail": 0,
+  "verdict": "PASS",
+  "boundary": "local/offline verification only; HackerEarth registration/submission, third-party coding agent connections, Demo Day and prize payout NOT verified",
+  "checks": [
+    {
+      "name": "demo_video_duration",
+      "status": "PASS",
+      "level": "P1",
+      "detail": "exists=True duration=108.0s limit=300.0s bytes=528091 codec=h264"
+    },
+    {
+      "name": "public_repo_and_setup",
+      "status": "PASS",
+      "level": "P1",
+      "detail": "repo_ref=True setup_section=True url=https://github.com/cqzyl/traceloom"
+    },
+    {
+      "name": "remote_repo_anonymous",
+      "status": "PASS",
+      "level": "P1",
+      "detail": "{\"reachable\": true, \"private\": false, \"default_branch\": \"main\", \"pushed_at\": \"2026-12-29T15:11:30Z\", \"html_url\": \"https://github.com/cqzyl/traceloom\"}"
+    },
+    {
+      "name": "official_deadline",
+      "status": "PASS",
+      "level": "P1",
+      "detail": "expected=2027-01-18 01:30 in_readme=True in_handoff=True"
+    },
+    {
+      "name": "host_handoff_pack",
+      "status": "PASS",
+      "level": "P1",
+      "detail": "english_description=True signup_fields=True"
+    },
+    {
+      "name": "meko_evidence_pack",
+      "status": "PASS",
+      "level": "P1",
+      "detail": "demo_cloud=True selflearning=True protocol_probe=True theme01_metrics=True"
+    },
+    {
+      "name": "selftest",
+      "status": "PASS",
+      "level": "P1",
+      "detail": "exit=0 tests=31 failures=0 errors=0 tail=OK"
+    },
+    {
+      "name": "credential_scan",
+      "status": "PASS",
+      "level": "P1",
+      "detail": "scanned_files=36 hits=0"
+    },
+    {
+      "name": "gate_records",
+      "status": "PASS",
+      "level": "P1",
+      "detail": "required=5 missing=[]"
+    },
+    {
+      "name": "video_evidence_freshness",
+      "status": "PASS",
+      "level": "P2",
+      "detail": "video_mtime=2026-12-30 09:04 newest_evidence_mtime=2026-12-29 23:10 stale=False (video generated before later receipts; consider regenerating with make_demo_video.py)"
+    },
+    {
+      "name": "readme_commit_annotation",
+      "status": "PASS",
+      "level": "P2",
+      "detail": "no stale hardcoded commit pin; README says '以远端 main 当前 HEAD 为准'"
+    }
+  ]
+}
