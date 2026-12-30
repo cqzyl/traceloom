@@ -121,9 +121,65 @@ def remote_repo_check() -> dict:
         return {"reachable": False, "error": str(exc)}
 
 
+VIDEO_HOSTS = ("youtube.com", "youtu.be", "vimeo.com", "bilibili.com", "b23.tv", "streamable.com")
+
+
+def public_video_link_check(url: str) -> dict:
+    """匿名校验宿主提供的公开视频链接；不代持账号、不接触凭据、不下载视频。
+
+    oEmbed 仅证明视频存在且元数据可匿名读取，不区分 public / unlisted；
+    若评委需要可访问链接，仍以宿主浏览器无痕窗口实测为准。
+    """
+    import urllib.parse
+    import urllib.request
+    if not url:
+        return {"provided": False}
+    try:
+        p = urllib.parse.urlparse(url.strip())
+    except Exception as exc:  # noqa: BLE001
+        return {"provided": True, "ok": False, "error": f"invalid_url: {exc}"}
+    host = (p.hostname or "").lower()
+    ok_host = p.scheme in ("http", "https") and any(host == h or host.endswith("." + h) for h in VIDEO_HOSTS)
+    if not ok_host:
+        return {"provided": True, "ok": False, "host": host, "error": "unsupported_or_nonpublic_host"}
+    req = urllib.request.Request(url.strip(), method="GET",
+                                 headers={"User-Agent": "traceloom-preflight/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            status = resp.status
+            final_url = resp.geturl()
+    except urllib.error.HTTPError as exc:
+        return {"provided": True, "ok": False, "host": host, "http_status": exc.code,
+                "network_blocked": False, "error": f"HTTP {exc.code}"}
+    except Exception as exc:  # noqa: BLE001
+        # 网络阻断/超时 ≠ 视频链接无效；降级为 WARN，不误导宿主
+        return {"provided": True, "ok": False, "host": host, "network_blocked": True,
+                "error": str(exc), "advice": "本环境无法匿名访问该托管站，请在浏览器无痕窗口人工确认评委可见性"}
+    out = {"provided": True, "ok": status == 200, "host": host,
+           "status": status, "final_url": final_url, "network_blocked": False,
+           "boundary": "anonymous HTTP 200 + oEmbed only; public vs unlisted NOT distinguished"}
+    if "youtube.com" in host or host == "youtu.be":
+        oembed = "https://www.youtube.com/oembed?url=" + urllib.parse.quote(url.strip(), safe="") + "&format=json"
+        try:
+            oreq = urllib.request.Request(oembed, headers={"User-Agent": "traceloom-preflight/1.0"})
+            with urllib.request.urlopen(oreq, timeout=20) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            out["oembed"] = {"ok": True, "title": d.get("title"), "author": d.get("author_name")}
+        except urllib.error.HTTPError as exc:
+            out["oembed"] = {"ok": False, "http_status": exc.code}
+            out["ok"] = False
+            out["network_blocked"] = False
+        except Exception as exc:  # noqa: BLE001
+            out["oembed"] = {"ok": False, "error": str(exc)}
+            out["ok"] = False
+            out["network_blocked"] = True
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--remote", action="store_true", help="also check public GitHub repo anonymously")
+    ap.add_argument("--video-url", default="", help="hosted demo video URL to verify anonymously (optional)")
     args = ap.parse_args()
 
     results = []
@@ -148,6 +204,13 @@ def main() -> int:
         rem = remote_repo_check()
         results.append(check("remote_repo_anonymous", rem.get("reachable") and rem.get("private") is False,
                              json.dumps(rem, ensure_ascii=False)))
+
+    # 2b. Optional hosted demo video link (provided after host uploads)
+    if args.video_url:
+        vlink = public_video_link_check(args.video_url)
+        results.append(check("hosted_demo_video_link", vlink.get("ok") is True,
+                             json.dumps(vlink, ensure_ascii=False),
+                             level="P2" if vlink.get("network_blocked") else "P1"))
 
     # 3. Official deadline consistency
     dl_ok = OFFICIAL_DEADLINE_BJ in readme and OFFICIAL_DEADLINE_BJ in handoff and "15:59" not in handoff.split("聚合站")[0]
